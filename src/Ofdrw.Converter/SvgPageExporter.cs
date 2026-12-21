@@ -33,6 +33,10 @@ public sealed record SvgPageOptions(int DocumentIndex=0,double PixelsPerMillimet
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool FlattenSignatures {get;init;}
     /// <summary>Opt-in selectable SVG <c>&lt;text&gt;</c> element output instead of glyph <c>&lt;use&gt;</c> outlines.</summary>
     [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool EmitTextElements {get;init;}
+    /// <summary>Opt-in support for exporting <c>OFD-A</c> and <c>OFD-H</c> (GB/T 48666-2026) documents alongside <c>OFD</c>.</summary>
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool AllowExtendedDocTypes {get;init;}
+    /// <summary>Explicitly omit document CustomTags XML when rendering static visual SVG output.</summary>
+    [JsonIgnore(Condition=JsonIgnoreCondition.WhenWritingDefault)] public bool OmitCustomTags {get;init;}
 }
 
 /// <summary>Bounded static single-page SVG1.1 appearance, with solid/padded gradient paths, embedded
@@ -93,7 +97,8 @@ public static partial class SvgPageExporter
             var o=options;if(o.DocumentIndex<0||!double.IsFinite(o.PixelsPerMillimeter)||o.PixelsPerMillimeter is<.001 or>1000||o.MaxOutputBytes is<1 or>16*1024*1024)throw new ArgumentException("Invalid bounded SVG page options.");
             var document=reader.GetDocument(o.DocumentIndex);reader.RequireUnrestrictedPermissions(o.DocumentIndex,"SVG page export");
             var docSigned=reader.Root.Documents[o.DocumentIndex].Signatures!=null;
-            if(reader.Root.DocType!="OFD"||docSigned&&!o.FlattenSignatures)throw new NotSupportedException("SVG page export requires unsigned OFD; signature appearance handling is unsupported.");
+            var docTypeOk=reader.Root.DocType=="OFD"||(o.AllowExtendedDocTypes&&reader.Root.DocType is "OFD-A" or "OFD-H");
+            if(!docTypeOk||docSigned&&!o.FlattenSignatures)throw new NotSupportedException("SVG page export requires unsigned OFD; signature appearance handling is unsupported.");
             if(number<1||number>document.Pages.Count)throw new ArgumentOutOfRangeException(nameof(number));
             var root=reader.ReadXmlPart("OFD.xml").Root!;Check(root,"Version DocType","DocBody");var body=root.Elements(OfdXml.Namespace+"DocBody").ElementAt(o.DocumentIndex);Check(body,"","DocInfo DocRoot"+(docSigned&&o.FlattenSignatures?" Signatures":""));
             var stamps=docSigned&&o.FlattenSignatures?SignatureStampOverlay.Load(reader,o.DocumentIndex,Charge):Array.Empty<StampOverlayItem>();
@@ -101,8 +106,8 @@ public static partial class SvgPageExporter
             // A static page is an explicit limited export, not an implicit loss of
             // interactive navigation, embedded payloads or business document XML.
             if(doc.Element(OfdXml.Namespace+"Extensions")!=null&&!o.OmitDocumentExtensions)throw new NotSupportedException("SVG export requires explicit OmitDocumentExtensions consent for passive Document Extensions; static SVG cannot carry extension XML.");
-            Check(doc,"","CommonData Permissions VPreferences Pages"+(o.FlattenAnnotations?" Annotations":"")+(o.OmitNavigation?" Bookmarks Outlines":"")+(o.OmitAttachments?" Attachments":"")+(o.OmitDocumentExtensions?" Extensions":""));
-            if(document.CustomTags!=null||document.Attachments!=null&&!o.OmitAttachments)throw new NotSupportedException("SVG pages do not preserve business XML or attachments without explicit omission.");
+            Check(doc,"","CommonData Permissions VPreferences Pages"+(o.FlattenAnnotations?" Annotations":"")+(o.OmitNavigation?" Bookmarks Outlines":"")+(o.OmitAttachments?" Attachments":"")+(o.OmitCustomTags?" CustomTags":"")+(o.OmitDocumentExtensions?" Extensions":""));
+            if(document.CustomTags!=null&&!o.OmitCustomTags||document.Attachments!=null&&!o.OmitAttachments)throw new NotSupportedException("SVG pages do not preserve business XML or attachments without explicit omission.");
             var navigationOmitted=o.OmitNavigation&&doc.Elements().Any(e=>e.Name==OfdXml.Namespace+"Bookmarks"||e.Name==OfdXml.Namespace+"Outlines");
             var attachmentsOmitted=o.OmitAttachments&&document.Attachments!=null;var bookmarkCount=0;var outlineNodes=0;var attachmentEntries=0;var payloadReferences=0;
             if(navigationOmitted)

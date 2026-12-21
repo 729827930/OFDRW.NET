@@ -18,6 +18,8 @@ public sealed record CanvasPngOptions(int DocumentIndex=0,IReadOnlyList<int>? Pa
     public Rgba? Background {get;init;}=new Rgba(255,255,255);
     /// <summary>Opt-in visual StampAnnot/SESeal picture composition on signed OFDs without signature verification.</summary>
     public bool FlattenSignatures {get;init;}
+    /// <summary>Explicitly omit document CustomTags XML when rendering static raster output.</summary>
+    public bool OmitCustomTags {get;init;}
 }
 public sealed record PngPageInfo(int PageIndex,int Width,int Height,int Rotation,double PixelsPerMillimeter,uint PixelsPerMeter,string EntryName,int Bytes,string SHA256);
 /// <summary>Owned encoded bytes; GetPngBytes returns a fresh caller-owned copy.</summary>

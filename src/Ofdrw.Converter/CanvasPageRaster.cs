@@ -24,7 +24,7 @@ internal static class CanvasPageRaster
         }
         if(selection.Length==0){if(pageCount>32)throw new InvalidDataException($"{format} export occurrence limit32 exceeded.");selection=Enumerable.Range(0,pageCount).ToArray();}
         if(selection.Any(p=>p<0||p>=pageCount))throw new ArgumentOutOfRangeException(nameof(options),$"{format} page index outside selected document.");
-        if(reader.GetDocument(o.DocumentIndex).CustomTags!=null)throw new NotSupportedException($"{format} snapshots cannot preserve document business tags; export requires an untagged source.");
+        if(reader.GetDocument(o.DocumentIndex).CustomTags!=null&&!o.OmitCustomTags)throw new NotSupportedException($"{format} snapshots cannot preserve document business tags; export requires an untagged source.");
         var density=(uint)Math.Round(o.PixelsPerMillimeter*1000,MidpointRounding.AwayFromZero);
         var plan=new List<CanvasRasterPage>();var names=new HashSet<string>(StringComparer.Ordinal);long totalPixels=0;
         for(var i=0;i<selection.Length;i++)

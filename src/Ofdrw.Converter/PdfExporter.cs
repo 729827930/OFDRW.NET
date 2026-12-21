@@ -32,6 +32,8 @@ public sealed record PdfExportOptions(bool FlattenAnnotations=false,bool EmbedAt
     public bool FlattenSignatures {get;init;}
     /// <summary>Opt-in binary TrueType/CIDFontType2 embedding for horizontal TrueType text instead of Type3 outlines.</summary>
     public bool EmbedTrueTypeFonts {get;init;}
+    /// <summary>Opt-in support for exporting <c>OFD-A</c> and <c>OFD-H</c> (GB/T 48666-2026) documents alongside <c>OFD</c>.</summary>
+    public bool AllowExtendedDocTypes {get;init;}
 }
 
 /// <summary>Bounded original PDF1.7 export: visible vector glyph Forms plus an invisible Type3/Unicode
@@ -42,7 +44,7 @@ public static class PdfExporter
     private const double PointsPerMm=72d/25.4;
     public static byte[] Build(OfdReader reader,int? documentIndex=null,bool flattenAnnotations=false,bool embedAttachments=false) => new Export(reader,flattenAnnotations,embedAttachments,false).Build(documentIndex);
     public static byte[] BuildWithOptions(OfdReader reader,PdfExportOptions options,int? documentIndex=null)
-    {ArgumentNullException.ThrowIfNull(options);return new Export(reader,options.FlattenAnnotations,options.EmbedAttachments,options.EmbedCustomTags,options.PageIndexes,options.TextAdvances,options.RoundDots,options.RoundDotFlatnessMm,options.NamespaceBookmarks,options.ImageSources,options.OmitDocumentExtensions,options.FlattenSignatures,options.EmbedTrueTypeFonts).Build(documentIndex);}
+    {ArgumentNullException.ThrowIfNull(options);return new Export(reader,options.FlattenAnnotations,options.EmbedAttachments,options.EmbedCustomTags,options.PageIndexes,options.TextAdvances,options.RoundDots,options.RoundDotFlatnessMm,options.NamespaceBookmarks,options.ImageSources,options.OmitDocumentExtensions,options.FlattenSignatures,options.EmbedTrueTypeFonts,options.AllowExtendedDocTypes).Build(documentIndex);}
     public static void WriteWithOptions(OfdReader reader,Stream output,PdfExportOptions options,int? documentIndex=null)
     {ArgumentNullException.ThrowIfNull(output);var bytes=BuildWithOptions(reader,options,documentIndex);output.Write(bytes);}
     public static void WriteWithOptions(OfdReader reader,string path,PdfExportOptions options,int? documentIndex=null)
@@ -88,6 +90,7 @@ public static class PdfExporter
         private readonly bool omitDocumentExtensions;
         private readonly bool flattenSignatures;
         private readonly bool embedTrueTypeFonts;
+        private readonly bool allowExtendedDocTypes;
         private sealed class TtfEmbedEntry(string name,int fontId,Ofdrw.Font.SfntFont font,byte[] rawBytes)
         {
             internal readonly string Name=name;
@@ -120,7 +123,7 @@ public static class PdfExporter
         private readonly ImageSourceMode imageSources;
         private long work,imagePixels;
         private int objectCount;
-        internal Export(OfdReader reader,bool flattenAnnotations,bool embedAttachments,bool embedCustomTags,IReadOnlyList<int>? pageIndexes=null,TextAdvanceMode textAdvances=TextAdvanceMode.DeclaredOffsets,PdfRoundDotMode roundDots=PdfRoundDotMode.PdfDashes,double? roundDotFlatness=null,bool namespaceBookmarks=false,ImageSourceMode imageSources=ImageSourceMode.RejectSubstitution,bool omitDocumentExtensions=false,bool flattenSignatures=false,bool embedTrueTypeFonts=false)
+        internal Export(OfdReader reader,bool flattenAnnotations,bool embedAttachments,bool embedCustomTags,IReadOnlyList<int>? pageIndexes=null,TextAdvanceMode textAdvances=TextAdvanceMode.DeclaredOffsets,PdfRoundDotMode roundDots=PdfRoundDotMode.PdfDashes,double? roundDotFlatness=null,bool namespaceBookmarks=false,ImageSourceMode imageSources=ImageSourceMode.RejectSubstitution,bool omitDocumentExtensions=false,bool flattenSignatures=false,bool embedTrueTypeFonts=false,bool allowExtendedDocTypes=false)
         {
             if(!Enum.IsDefined(imageSources))throw new ArgumentOutOfRangeException(nameof(imageSources));this.imageSources=imageSources;
             if(!Enum.IsDefined(roundDots))throw new ArgumentOutOfRangeException(nameof(roundDots));this.roundDots=roundDots;
@@ -129,13 +132,13 @@ public static class PdfExporter
             ArgumentNullException.ThrowIfNull(reader);var count=pageIndexes?.Count??0;
             if(count is<0 or>1000)throw new InvalidDataException("PDF selection occurrence limit1000 exceeded.");
             if(count>0){selectedPages=new int[count];for(var i=0;i<count;i++){var n=pageIndexes![i];if(n<0)throw new ArgumentOutOfRangeException(nameof(pageIndexes),"PDF page indexes start at zero.");selectedPages[i]=n;}}
-            this.reader=reader;this.flattenAnnotations=flattenAnnotations;this.embedAttachments=embedAttachments;this.embedCustomTags=embedCustomTags;this.omitDocumentExtensions=omitDocumentExtensions;this.flattenSignatures=flattenSignatures;this.embedTrueTypeFonts=embedTrueTypeFonts;fonts=new(file,Charge,textAdvances);attachments=new(file,reader);navigation=new(file,reader,namespaceBookmarks);links=new(file,reader,navigation);
+            this.reader=reader;this.flattenAnnotations=flattenAnnotations;this.embedAttachments=embedAttachments;this.embedCustomTags=embedCustomTags;this.omitDocumentExtensions=omitDocumentExtensions;this.flattenSignatures=flattenSignatures;this.embedTrueTypeFonts=embedTrueTypeFonts;this.allowExtendedDocTypes=allowExtendedDocTypes;fonts=new(file,Charge,textAdvances);attachments=new(file,reader);navigation=new(file,reader,namespaceBookmarks);links=new(file,reader,navigation);
         }
         private void Charge(long units){work+=units;if(work>128*1024*1024)throw new InvalidDataException("PDF work limit exceeded.");}
         internal byte[] Build(int? selected)
         {
             var root=reader.ReadXmlPart("OFD.xml").Root!;Check(root,"Version DocType","DocBody");
-            if(reader.Root.DocType!="OFD")throw new NotSupportedException("PDF export expects an OFD document.");
+            if(reader.Root.DocType!="OFD"&&!(allowExtendedDocTypes&&reader.Root.DocType is "OFD-A" or "OFD-H"))throw new NotSupportedException("PDF export expects an OFD document.");
             if(selectedPages!=null&&selected==null&&reader.Root.Documents.Count!=1)throw new ArgumentException("PDF page selection on multiple documents requires an explicit documentIndex.");
             if(selected==null&&reader.Root.Documents.Count>128)throw new InvalidDataException("PDF OFD-document count limit exceeded.");
             var indices=selected is{}d?new[]{d}:Enumerable.Range(0,reader.Root.Documents.Count).ToArray();

@@ -2,14 +2,14 @@
 
 # OFDRW.NET
 
-**A Pure Managed .NET SDK for China's National Fixed-Layout Document Standard OFD (GB/T 33190-2016)**
+**A Pure Managed .NET SDK for China's National Fixed-Layout Document Standard OFD (GB/T 33190-2016) & Medical Record Standard OFD-H (GB/T 48666—2026)**
 
 Zero Runtime Dependencies · Cross-Platform · Multi-TFM · GM Crypto & Signing · Ready to Use
 
 [![CI](https://github.com/ofdrw-net/OFDRW.NET/actions/workflows/ci.yml/badge.svg)](https://github.com/ofdrw-net/OFDRW.NET/actions/workflows/ci.yml)
 ![.NET](https://img.shields.io/badge/.NET-8%20%7C%209%20%7C%2010%20%7C%2011-512BD4?logo=dotnet&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/Dependencies-Zero-2EA44F)
-![Standard](https://img.shields.io/badge/Standard-GB%2FT%2033190--2016-0969DA)
+![Standard](https://img.shields.io/badge/Standard-GB%2FT%2033190%20%7C%2048666-0969DA)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 ![Upstream](https://img.shields.io/badge/Based%20on-ofdrw%2Fofdrw-orange)
 
@@ -36,7 +36,7 @@ In the Java ecosystem, [**ofdrw/ofdrw**](https://github.com/ofdrw/ofdrw) is a wi
 | Feature | Details |
 | --- | --- |
 | **Zero Runtime Dependencies** | 100% pure .NET Base Class Library (BCL). No Java/JVM, AWT, PDFBox, SkiaSharp, ImageSharp, or BouncyCastle required — ideal for slim containers and offline deployments |
-| **Modern Multi-TFM Support** | All 15 library projects target `net8.0;net10.0`, seamlessly supporting **.NET 8 / 9 / 10 / 11** across Windows, Linux, and macOS |
+| **Modern Multi-TFM Support** | All 16 library projects target `net8.0;net10.0`, seamlessly supporting **.NET 8 / 9 / 10 / 11** across Windows, Linux, and macOS |
 | **One-Stop Facade SDK** | `Ofdrw.Net` (`OfdToolkit`) exposes clean static methods for reading, searching, exporting, importing, merging, watermarking, SM2/SES signing, GM/T 0099 encryption, and OFD-A repair |
 | **PDF → OFD Font & Weight Fidelity** | Pure managed PDF engine supporting embedded `/FontFile2` extraction, GBK font name decoding, opt-in bitmap-table stripping (`EBDT`/`EBLC`/`EBSC`) for Windows SimSun (`simsun.ttc`), `PdfFontResolver` multi-font matching, and standard `Weight`/`Italic` preservation |
 | **Hardened Crypto & Resource Budgets** | Constant-time SM2 Montgomery ladder scalar multiplication, constant-time SM4 PKCS#7 and C3/digest checks, `ZeroMemory` key clearing, and strict ZIP/XML/image/font work budgets — failing loudly instead of silently dropping content |
@@ -66,14 +66,15 @@ We maintain this project with transparency and verifiable honesty. The table bel
 | **Document Tools** | `ofdrw-tool` | ✅ | Merge, extract, delete, rotate, page fit, watermarks, custom page overlays, attachment/metadata editing, navigation | Refuses structural edits on signed OFDs by default to protect digest integrity |
 | **Format Converters** | `ofdrw-converter` | 🟡 | **OFD →** PDF (optional embedded TrueType searchable text), PNG/JPEG/BMP, SVG (outlines or optional `<text>`), HTML, text; **→ OFD:** images, plain text, **PDF → OFD** (multi-filter, CCITT G3/G4, standard decryption, clips/alpha/color spaces, inline images, `GBK-EUC-H`, `/FontFile2` extraction, GBK font name decoding, `PdfFontResolver`, `Weight`/`Italic` fidelity, `2 Tr` stroke-bold) | Pure managed bounded PDF→OFD engine (no PDFBox): no Type3 fonts, XFA forms, Mesh shadings, complex soft masks/blend modes, rotated/sheared text matrices, or heavily corrupted PDFs |
 | **Unified Facade SDK** | `.NET` addition | ✅ | `Ofdrw.Net` (`OfdToolkit`, `OfdFontLoader`, `OfdStampPosition`, `OfdrwVersion`) | .NET-idiomatic one-stop facade and umbrella NuGet package |
+| **OFD-H Medical Records** | `.NET` addition | ✅ | `Ofdrw.Medical` (`GB/T 48666—2026`: `OfdHPackager`, `OfdHValidator`, double-layer scanned OCR, UTF-8 XML/JSON machine-readable sections, ZIP linearization, internal/external attachments & history revisions, 18-clause read-only validation) | Implemented against the published standard clauses; not an official conformity certification; no bundled online OCSP/CRL or vendor UKey drivers |
 
 <details>
 <summary><b>Verified Scope & Open Boundaries</b></summary>
 
 - **Verified**:
-  - Windows `.NET 10.0.16` and `.NET 8.0.34` full suite: **`2,195 / 2,195` passed** (`0` warnings / `0` errors)
+  - Windows `.NET 10.0.16` and `.NET 8.0.34` full suite: **`2,199 / 2,199` passed** (`0` warnings / `0` errors)
   - OpenSSL 4.1.0 GM cryptographic cross-check: **`4 / 4` passed**
-  - `scripts/pack-local.ps1` (all 15 `.nupkg` packages) and offline `ConsumerSmokeTest`: **passed**
+  - `scripts/pack-local.ps1` (all 16 `.nupkg` packages) and offline `ConsumerSmokeTest`: **passed**
   - Real-world complex PDF batch conversion (including unembedded GBK SimSun report PDFs and scanned medical records): font matching, `Weight="700"` fidelity, and zero right-edge clipping verified
 - **Not yet re-run / historical**:
   - The current Windows validation host does not have Java 21 / Linux Poppler / RSVG / Cairo / HarfBuzz installed, so the full cross-implementation visual matrix has not been re-run on the latest commit; historical strict pixel comparisons remain tracked in [docs/VISUAL-STATUS.md](docs/VISUAL-STATUS.md) and [docs/inventory/migration-status.json](docs/inventory/migration-status.json).
@@ -126,10 +127,10 @@ OfdToolkit.FromPdf(
 
 ## Module Architecture
 
-The solution consists of **15 `src/` projects** (all targeting `net8.0;net10.0`). Reference `Ofdrw.Net` for everything, or reference individual assemblies as needed.
+The solution consists of **16 `src/` projects** (all targeting `net8.0;net10.0`). Reference `Ofdrw.Net` for everything, or reference individual assemblies as needed.
 
 <details>
-<summary><b>Expand all 15 projects</b></summary>
+<summary><b>Expand all 16 projects</b></summary>
 
 | Project | C# Files | Responsibility |
 | --- | ---: | --- |
@@ -148,6 +149,7 @@ The solution consists of **15 `src/` projects** (all targeting `net8.0;net10.0`)
 | `Ofdrw.Archive` | 10 | OFD-A 24-rule preflight & basic / `OfdAStrict` normalization |
 | `Ofdrw.Tool` | 33 | Merge, extract, delete, rotate, page fit, watermarks & custom overlays |
 | `Ofdrw.Converter` | 37 | OFD ↔ PDF / PNG / JPEG / BMP / SVG / HTML / Text / image conversion engine |
+| `Ofdrw.Medical` | 3 | **GB/T 48666—2026 (OFD-H)** EMR packaging, double-layer OCR, machine-readable payloads, linearization & 18-clause validation |
 
 </details>
 
@@ -163,7 +165,7 @@ dotnet build OFDRW.NET.sln -c Release
 dotnet run --project tests/Ofdrw.Tests -f net10.0 -c Release -- artifacts/test-results-net10.xml
 dotnet run --project tests/Ofdrw.Tests -f net8.0 -c Release -- artifacts/test-results-net8.xml
 
-# Pack all 15 local NuGet packages into artifacts/nuget/
+# Pack all 16 local NuGet packages into artifacts/nuget/
 powershell -ExecutionPolicy Bypass -File scripts/pack-local.ps1
 
 # Run consumer smoke test against local NuGet packages
@@ -180,6 +182,7 @@ powershell -ExecutionPolicy Bypass -File scripts/verify-openssl-interop.ps1
 - [x] Pure managed `net8.0;net10.0` core & unified `Ofdrw.Net` facade
 - [x] Modular GM/crypto/sign/archive split & constant-time side-channel hardening
 - [x] PDF → OFD multi-font matching (`PdfFontResolver`), `/FontFile2` extraction, `simsun.ttc` bitmap-table stripping & `Weight`/`Italic` fidelity
+- [x] **GB/T 48666—2026 (OFD-H)** electronic medical record support (`Ofdrw.Medical`): packaging, double-layer OCR, machine-readable sections, linearization, SM2/SES signing & 18-clause validator
 - [x] Bilingual documentation, community guidelines & dual-TFM CI workflow
 - [ ] Publish official packages to **NuGet.org**
 - [ ] Add Linux cross-implementation CI checks (Poppler / Cairo / HarfBuzz / Java `ofdrw` reference)

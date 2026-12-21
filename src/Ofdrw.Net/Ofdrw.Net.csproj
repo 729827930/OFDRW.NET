@@ -18,6 +18,7 @@
     <ProjectReference Include="../Ofdrw.Crypto/Ofdrw.Crypto.csproj" />
     <ProjectReference Include="../Ofdrw.Sign/Ofdrw.Sign.csproj" />
     <ProjectReference Include="../Ofdrw.Archive/Ofdrw.Archive.csproj" />
+    <ProjectReference Include="../Ofdrw.Medical/Ofdrw.Medical.csproj" />
     <ProjectReference Include="../Ofdrw.Tool/Ofdrw.Tool.csproj" />
     <ProjectReference Include="../Ofdrw.Converter/Ofdrw.Converter.csproj" />
   </ItemGroup>

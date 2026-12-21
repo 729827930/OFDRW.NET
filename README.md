@@ -2,14 +2,14 @@
 
 # OFDRW.NET
 
-**面向现代 .NET 生态的纯托管国产版式文档 OFD（GB/T 33190-2016）开发套件**
+**面向现代 .NET 生态的纯托管国产版式文档 OFD（GB/T 33190-2016）与电子病历 OFD-H（GB/T 48666—2026）开发套件**
 
 零第三方运行时依赖 · 跨平台 · 多框架支持 · 国密签章与加密 · 开箱即用
 
 [![CI](https://github.com/ofdrw-net/OFDRW.NET/actions/workflows/ci.yml/badge.svg)](https://github.com/ofdrw-net/OFDRW.NET/actions/workflows/ci.yml)
 ![.NET](https://img.shields.io/badge/.NET-8%20%7C%209%20%7C%2010%20%7C%2011-512BD4?logo=dotnet&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/Dependencies-Zero-2EA44F)
-![Standard](https://img.shields.io/badge/Standard-GB%2FT%2033190--2016-0969DA)
+![Standard](https://img.shields.io/badge/Standard-GB%2FT%2033190%20%7C%2048666-0969DA)
 ![License](https://img.shields.io/badge/License-MIT-blue)
 ![Upstream](https://img.shields.io/badge/Based%20on-ofdrw%2Fofdrw-orange)
 
@@ -36,7 +36,7 @@
 | 特性 | 说明 |
 | --- | --- |
 | **零运行时依赖** | 完全基于 .NET 基础类库（BCL）纯托管实现，无需安装 Java/JDK、AWT、PDFBox、SkiaSharp、ImageSharp 或 BouncyCastle，Docker 部署干净轻量 |
-| **现代多框架覆盖** | 全部 15 个库项目默认编译 `net8.0;net10.0`，无缝支持 **.NET 8 / 9 / 10 / 11**（Windows / Linux / macOS） |
+| **现代多框架覆盖** | 全部 16 个库项目默认编译 `net8.0;net10.0`，无缝支持 **.NET 8 / 9 / 10 / 11**（Windows / Linux / macOS） |
 | **一站式高层门面** | 通过 `Ofdrw.Net` 中的 `OfdToolkit` 静态门面，几行代码即可完成读/写/搜/转/合/签/加密/归档全流程 |
 | **PDF → OFD 字体与字重保真** | 内置纯托管 PDF 解析引擎，支持内嵌 `/FontFile2` 提取、GBK 字体名解码、按需剥离 Windows 宋体（`simsun.ttc`）屏幕点阵表、`PdfFontResolver` 多字体自动匹配与标准 `Weight`/`Italic` 保真 |
 | **安全与防 DoS 加固** | SM2 蒙哥马利阶梯常量时间标量乘、SM4 PKCS#7 与 C3/摘要常量时间校验、`ZeroMemory` 私钥内存清零；ZIP/XML/图像/字体全链路实施严格预算限额，不静默吞错 |
@@ -66,14 +66,15 @@
 | **文档编辑工具** | `ofdrw-tool` | ✅ | 合并、提取、删除、旋转、纸幅适配、水印与页面叠加、附件与元数据编辑、文档导航 | 为保护数字摘要完整性，默认拒绝修改已签章文档 |
 | **格式互转引擎** | `ofdrw-converter` | 🟡 | **OFD →** PDF（含可选内嵌 TrueType 可搜索）、PNG/JPEG/BMP、SVG（轮廓或可选 `<text>`）、HTML、纯文本；**→ OFD：** 图片、纯文本、**PDF → OFD**（多过滤器、CCITT G3/G4、标准加密解密、裁剪/透明/色彩空间、内联图、`GBK-EUC-H`、内嵌 `/FontFile2` 提取、GBK 字体名解码、`PdfFontResolver` 多字体与 `Weight`/`Italic` 保真、`2 Tr` 伪粗体） | PDF → OFD 为纯托管有界引擎（无 PDFBox）：暂不支持 Type3 字体、XFA 表单、Mesh 渐变、复杂软蒙版/混合模式、旋转/倾斜文字矩阵与任意重度损坏 PDF |
 | **统一门面 SDK** | `.NET` 新增 | ✅ | `Ofdrw.Net`（`OfdToolkit`、`OfdFontLoader`、`OfdStampPosition`、`OfdrwVersion`） | 在上游基础上新增的 .NET 风格一站式门面与聚合 NuGet 包 |
+| **电子病历 OFD-H** | `.NET` 新增 | ✅ | `Ofdrw.Medical`（`GB/T 48666—2026`：`OfdHPackager`、`OfdHValidator`、双层扫描病历 OCR、UTF-8 XML/JSON 机读段、ZIP 线性化、内外附件与版本历史、18 项条款只读校验） | 基于公开标准条款实现；不等同于权威机构认证，暂不内置在线 OCSP/CRL 与厂商私有 UKey 驱动 |
 
 <details>
 <summary><b>展开查看当前已验证范围与诚实边界</b></summary>
 
 - **已在本机实测通过**：
-  - Windows `.NET 10.0.16` 与 `.NET 8.0.34` 全量测试：**`2,195 / 2,195` 通过**（`0` 警告 / `0` 错误）
+  - Windows `.NET 10.0.16` 与 `.NET 8.0.34` 全量测试：**`2,199 / 2,199` 通过**（`0` 警告 / `0` 错误）
   - OpenSSL 4.1.0 国密原语交叉校验：**`4 / 4` 通过**
-  - `scripts/pack-local.ps1` 全套 15 个 NuGet 包打包与 `ConsumerSmokeTest` 离线端到端冒烟：**通过**
+  - `scripts/pack-local.ps1` 全套 16 个 NuGet 包打包与 `ConsumerSmokeTest` 离线端到端冒烟：**通过**
   - 真实复杂业务 PDF（含未内嵌字体的 GBK 宋体报表与扫描件）批量转换：字体匹配、`Weight="700"` 粗细保真与宽度度量零截断验证通过
 - **尚未重跑 / 历史保留**：
   - 当前验证机未安装 Java 21 / Linux Poppler / RSVG / Cairo / HarfBuzz 工具链，最新提交尚未重跑完整的跨实现视觉对照矩阵；历史严格零容差像素比对记录详见 [docs/VISUAL-STATUS.md](docs/VISUAL-STATUS.md) 与 [docs/inventory/migration-status.json](docs/inventory/migration-status.json)。
@@ -126,10 +127,10 @@ OfdToolkit.FromPdf(
 
 ## 模块架构
 
-解决方案由 **15 个独立的 `src/` 项目**组成（全部目标框架 `net8.0;net10.0`），既可以通过 `Ofdrw.Net` 一键引入，也可以按需单独引用：
+解决方案由 **16 个独立的 `src/` 项目**组成（全部目标框架 `net8.0;net10.0`），既可以通过 `Ofdrw.Net` 一键引入，也可以按需单独引用：
 
 <details>
-<summary><b>展开查看全部 15 个项目清单与依赖职责</b></summary>
+<summary><b>展开查看全部 16 个项目清单与依赖职责</b></summary>
 
 | 项目 | C# 文件数 | 职责定位 |
 | --- | ---: | --- |
@@ -148,6 +149,7 @@ OfdToolkit.FromPdf(
 | `Ofdrw.Archive` | 10 | OFD-A 24 项规则预检与普通 / `OfdAStrict` 规范化修复 |
 | `Ofdrw.Tool` | 33 | 合并、提取、删除、旋转、适配、水印与自定义页面叠加 |
 | `Ofdrw.Converter` | 37 | OFD ↔ PDF / PNG / JPEG / BMP / SVG / HTML / Text / 图片互转引擎 |
+| `Ofdrw.Medical` | 3 | **GB/T 48666—2026（OFD-H）** 电子病历打包、双层 OCR 构建、机读段、线性化与 18 项条款合规校验 |
 
 </details>
 
@@ -163,7 +165,7 @@ dotnet build OFDRW.NET.sln -c Release
 dotnet run --project tests/Ofdrw.Tests -f net10.0 -c Release -- artifacts/test-results-net10.xml
 dotnet run --project tests/Ofdrw.Tests -f net8.0 -c Release -- artifacts/test-results-net8.xml
 
-# 打包全套 15 个本地 NuGet 包（输出至 artifacts/nuget/）
+# 打包全套 16 个本地 NuGet 包（输出至 artifacts/nuget/）
 powershell -ExecutionPolicy Bypass -File scripts/pack-local.ps1
 
 # 运行独立消费端冒烟测试
@@ -182,6 +184,7 @@ Linux / macOS 或隔离环境请先参考 [scripts/dev-env.sh](scripts/dev-env.s
 - [x] `net8.0;net10.0` 双框架纯托管核心与 `Ofdrw.Net` 统一门面
 - [x] 国密原语独立拆分（`Ofdrw.Gm` / `Ofdrw.Crypto` / `Ofdrw.Sign` / `Ofdrw.Archive` / `Ofdrw.Tool`）及常量时间抗侧信道加固
 - [x] PDF → OFD 多字体自动匹配（`PdfFontResolver`）、内嵌 `/FontFile2` 提取、Windows 宋体 `simsun.ttc` 点阵表按需剥离与 `Weight`/`Italic` 保真
+- [x] **GB/T 48666—2026（OFD-H）** 电子病历支持（`Ofdrw.Medical`）：打包、双层扫描 OCR、机读段、线性化、SM2/SES 签章与 18 项条款校验
 - [x] 开源说明、功能对比、调用文档、贡献指南与双框架 CI 就绪
 - [ ] 发布首个正式版本至 **NuGet.org**（`Ofdrw.Net` 及子模块）
 - [ ] 在 Linux CI 中接入跨实现回归验证（Poppler / Cairo / HarfBuzz / 参考 Java `ofdrw`）

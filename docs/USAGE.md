@@ -16,7 +16,8 @@
 8. [国密 SM2 / SES 电子签章、验签与时间戳](#8-国密-sm2--ses-电子签章验签与时间戳)
 9. [OFD 加密与解密（GM/T 0099-2020）](#9-ofd-加密与解密gmt-0099-2020)
 10. [OFD-A 归档预检与规范化修复](#10-ofd-a-归档预检与规范化修复)
-11. [生产部署与常见问题](#11-生产部署与常见问题)
+11. [OFD-H 电子病历版式文档（GB/T 48666—2026）](#11-ofd-h-电子病历版式文档gbt-486662026)
+12. [生产部署与常见问题](#12-生产部署与常见问题)
 
 ---
 
@@ -39,7 +40,7 @@
    ```powershell
    powershell -ExecutionPolicy Bypass -File scripts/pack-local.ps1
    ```
-   全套 15 个 `.nupkg` 会输出到 `artifacts/nuget/`。
+   全套 16 个 `.nupkg` 会输出到 `artifacts/nuget/`。
 2. 在你的业务项目根目录 `NuGet.Config` 中加入本地包源（或复制到公司私有 NuGet 源），然后引用：
    ```xml
    <ItemGroup>
@@ -54,6 +55,7 @@
 - 仅读取/检索：`Ofdrw.Reader`
 - 仅 PDF/图片/SVG/HTML 转换：`Ofdrw.Converter`
 - 仅归档预检与修复：`Ofdrw.Archive`
+- 仅电子病历 OFD-H（GB/T 48666—2026）：`Ofdrw.Medical`
 
 ---
 
@@ -456,7 +458,80 @@ File.WriteAllBytes("archive_ready.ofd", strict.PackageBytes);
 
 ---
 
-## 11. 生产部署与常见问题
+## 11. OFD-H 电子病历版式文档（GB/T 48666—2026）
+
+`Ofdrw.Medical`（已聚合进 `Ofdrw.Net`）提供面向 **GB/T 48666—2026《电子病历版式文档技术要求》** 的打包、双层 OCR 构建、历史版本附件追加与 18 项条款只读合规校验：
+
+```csharp
+using Ofdrw.Converter;
+using Ofdrw.Font;
+using Ofdrw.Medical;
+using Ofdrw.Net;
+using Ofdrw.Tool;
+
+// 1. 准备必填电子病历元数据（§7.3.a / §7.3.b）
+var meta = new OfdHMetadata(
+    PatientId: "P-20261221-001",
+    Author: "张医生",
+    CreationDate: new DateOnly(2026, 12, 21),
+    Keywords: ["临时医嘱", "电子病历", "OFD-H"],
+    RecordType: "临时医嘱单",
+    SecurityLevel: "普通")
+{
+    PatientName = "测试患者",
+    OrganizationName = "示范医院",
+    Department = "妇五病区",
+    Title = "临时医嘱记录单"
+};
+
+// 2. 可选：构造 UTF-8 结构化机读数据（§7.5：Header / Metadata / Identity）
+var xmlMr = new OfdHMachineReadableDocument(
+    OfdHMachineReadableFormat.Xml,
+    new("1.0", DateTimeOffset.UtcNow, DateTimeOffset.UtcNow),
+    new("电子病历", "OFDRW.NET", ["临时医嘱", "OFD-H"]),
+    new("临时医嘱单", "普通", "UID-20261221-0001"),
+    PayloadContent: "<Order><Name>血常规</Name></Order>",
+    TagTypeId: "EMR",
+    StoreAsCustomTag: true);
+
+// 3. PDF -> OFD-H（自动线性化、资源规范化、字体匹配及可选 SM2/SES 签章）
+byte[] fallbackFont = SfntFontCollection.Load(File.ReadAllBytes(@"C:\Windows\Fonts\simsun.ttc"))
+    .ExtractFace(0, stripBitmapTables: true);
+
+var options = new OfdHPackageOptions(meta)
+{
+    MachineReadable = xmlMr,
+    SignContainer = new OfdDigitalSignContainerOptions(privateKey32Bytes, certDer),
+    Linearize = true
+};
+
+OfdToolkit.FromPdfToOfdH(
+    inputPdfPath: "orders.pdf",
+    outputOfdPath: "orders_OFD-H.ofd",
+    fallbackFontBytes: fallbackFont,
+    options: options,
+    fontResolver: PdfFontResolver.FromSystemFonts());
+
+// 4. 构造双层扫描电子病历 OFD-H（Background 扫描图 + Body 不可见 OCR 文本层，§3.11 / §7.3.e）
+byte[] doubleLayer = OfdToolkit.CreateDoubleLayerOfdH(
+    [new OfdHDoubleLayerPage(scanPngBytes, "PNG", 210, 297, [new OfdHOcrWord("出院小结", 20, 30, 40, 8)])],
+    fallbackFont,
+    new OfdHPackageOptions(meta));
+
+// 5. 读取摘要与执行 18 项条款合规检查（只读）
+byte[] ofdHBytes = File.ReadAllBytes("orders_OFD-H.ofd");
+OfdHDocumentInfo info = OfdToolkit.ReadOfdHInfo(ofdHBytes);
+OfdHValidationReport report = OfdToolkit.ValidateOfdH(ofdHBytes, trust);
+Console.WriteLine($"DocType={info.DocType}, Linearized={info.IsLinearized}, AllRequiredPassed={report.AllRequiredPassed}");
+foreach (var clause in report.Clauses)
+    Console.WriteLine($"[{clause.Status}] {clause.RuleId} (§{clause.Clause}): {clause.Summary}");
+```
+
+> **说明**：`OfdToolkit.PackageAsOfdH(sourceOfdBytes, options)` 可将已有的未签名、未加密单文档 OFD 直接封装为 OFD-H；历史版本修订可通过 `OfdHPackager.AppendHistoryAttachment(...)` 记录到 `Doc_0/Attachs/`（§7.6）。
+
+---
+
+## 12. 生产部署与常见问题
 
 1. **Linux / Docker 没有 `C:\Windows\Fonts` 怎么办？**
    将合法授权的中文字体（如开源的 Noto Sans/Serif CJK、思源宋体/黑体等）打包进镜像目录（如 `/app/fonts`），并在 PDF→OFD 时显式使用 `PdfFontResolver.FromDirectory("/app/fonts")`；同时请自行确认所用字体的商业分发授权。

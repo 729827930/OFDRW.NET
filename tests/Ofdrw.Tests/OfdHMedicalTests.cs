@@ -1,0 +1,339 @@
+using System.IO.Compression;
+using System.Text;
+using System.Xml.Linq;
+using Ofdrw.Core;
+using Ofdrw.Imaging;
+using Ofdrw.Medical;
+using Ofdrw.Net;
+using Ofdrw.Reader;
+using Ofdrw.Tool;
+using Ofdrw.Writer;
+
+internal static class OfdHMedicalTests
+{
+    internal static readonly (string, Action)[] Cases =
+    [
+        ("OFD-H converts PDF with metadata, UTF-8 XML CustomTags, JSON attachment, linearization, SM2 sign, and exports cleanly", PdfToOfdHSignedAndRoundTrip),
+        ("OFD-H creates double-layer scanned EMR with Background image and invisible Body OCR text", DoubleLayerScannedEmr),
+        ("OFD-H validator catches DocType, multi-doc, metadata, permissions, encryption, image format, machine-readable, and tamper violations", NegativeClauseDetection),
+        ("OFD-H supports external attachments and version history internal attachments per §7.4 and §7.6", ExternalAndHistoryAttachments)
+    ];
+
+    static readonly byte[] RootPriv = Convert.FromHexString("1111111111111111111111111111111111111111111111111111111111111111");
+    static readonly byte[] RootPub = Sm2Signature.DerivePublicKey(RootPriv);
+    static readonly byte[] LeafPriv = Convert.FromHexString("3333333333333333333333333333333333333333333333333333333333333333");
+    static readonly byte[] LeafPub = Sm2Signature.DerivePublicKey(LeafPriv);
+    static readonly byte[] FixedK = Convert.FromHexString("4c62eefd6ecfc2b95b92fd6c3d9575148afa17425546d49018e5388d49dd7b4f");
+    static readonly DateTimeOffset T0 = new(2026, 1, 1, 0, 0, 0, TimeSpan.Zero);
+    static readonly DateTimeOffset T1 = new(2027, 1, 1, 0, 0, 0, TimeSpan.Zero);
+    static readonly DateTimeOffset T2 = new(2036, 1, 1, 0, 0, 0, TimeSpan.Zero);
+    static readonly XNamespace Ofd = OfdXml.Namespace;
+
+    static void Yes(bool ok, string msg) { if (!ok) throw new Exception(msg); }
+    static void Eq<T>(T expected, T actual) { if (!EqualityComparer<T>.Default.Equals(expected, actual)) throw new Exception($"Expected '{expected}'; actual '{actual}'"); }
+    static string FontPath() => Path.Combine(AppContext.BaseDirectory, "Fixtures/Composition/overlap-wide.ttf");
+
+    static OfdHMetadata SampleMetadata(string docId = "emr-001") => new(
+        PatientId: "P-20261221-001",
+        Author: "张医生",
+        CreationDate: new DateOnly(2026, 12, 21),
+        Keywords: ["临时医嘱", "电子病历", "OFD-H"],
+        RecordType: "临时医嘱单",
+        SecurityLevel: "普通",
+        DocId: docId)
+    {
+        PatientName = "测试患者",
+        VisitId = "V-0976703",
+        OrganizationCode = "491000001",
+        OrganizationName = "示范医院",
+        Department = "妇科",
+        Title = "临时医嘱记录单"
+    };
+
+    static OfdHMachineReadableDocument SampleMr(OfdHMachineReadableFormat format, bool storeAsCustomTag = true) => new(
+        Format: format,
+        Header: new("1.0", T0, T1),
+        Metadata: new("电子病历", "OFDRW.NET", ["医嘱", "检验"]),
+        Identity: new("临时医嘱单", "普通", "UID-20261221-0001"),
+        PayloadContent: format == OfdHMachineReadableFormat.Xml
+            ? "<Order><Name>血常规</Name><Dose>1次</Dose></Order>"
+            : "{\"order\":\"血常规\",\"dose\":\"1次\"}",
+        TagTypeId: "EMR",
+        StoreAsCustomTag: storeAsCustomTag);
+
+    static (byte[] RootCert, byte[] LeafCert, OfdTrustVerificationOptions Trust) CreateTrustChain()
+    {
+        var root = OfdCertificateTrust.CreateSignedCertificate(
+            new OfdCertificateSpec("OFD-H Test Root", RootPub, [0x01], T0, T2, IsCa: true, PathLenConstraint: 1,
+                KeyUsageBits: OfdCertificateTrust.KeyUsageKeyCertSign | OfdCertificateTrust.KeyUsageCrlSign),
+            RootPriv, null, FixedK);
+        var leaf = OfdCertificateTrust.CreateSignedCertificate(
+            new OfdCertificateSpec("OFD-H Test Signer", LeafPub, [0x02], T0, T2, IsCa: false,
+                KeyUsageBits: OfdCertificateTrust.KeyUsageDigitalSignature),
+            RootPriv, root, FixedK);
+        return (root, leaf, new OfdTrustVerificationOptions([root], ValidationTimeUtc: T1));
+    }
+
+    static byte[] BuildSimplePdf(string content)
+    {
+        var objs = new[]
+        {
+            "<< /Type /Catalog /Pages 2 0 R >>",
+            "<< /Type /Pages /Kids [3 0 R] /Count 1 /MediaBox [0 0 200 120] >>",
+            "<< /Type /Page /Parent 2 0 R /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>",
+            $"<< /Length {content.Length} >>\nstream\n{content}\nendstream",
+            "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>"
+        };
+        using var ms = new MemoryStream();
+        void W(string s) => ms.Write(Encoding.ASCII.GetBytes(s));
+        W("%PDF-1.4\n");
+        var offsets = new List<long> { 0 };
+        for (var i = 0; i < objs.Length; i++) { offsets.Add(ms.Position); W($"{i + 1} 0 obj\n{objs[i]}\nendobj\n"); }
+        var xref = ms.Position;
+        W($"xref\n0 {offsets.Count}\n0000000000 65535 f \n");
+        for (var i = 1; i < offsets.Count; i++) W($"{offsets[i]:0000000000} 00000 n \n");
+        W($"trailer\n<< /Size {offsets.Count} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n");
+        return ms.ToArray();
+    }
+
+    static byte[] RewriteZip(byte[] sourceZip, Action<Dictionary<string, byte[]>> mutate, bool preserveOrder = false)
+    {
+        var order = new List<string>();
+        var map = new Dictionary<string, byte[]>(StringComparer.Ordinal);
+        using (var ms = new MemoryStream(sourceZip, writable: false))
+        using (var zip = new ZipArchive(ms, ZipArchiveMode.Read, leaveOpen: false))
+        {
+            foreach (var e in zip.Entries)
+            {
+                if (string.IsNullOrEmpty(e.Name)) continue;
+                using var es = e.Open();
+                using var buf = new MemoryStream();
+                es.CopyTo(buf);
+                var name = e.FullName.Replace('\\', '/');
+                order.Add(name);
+                map[name] = buf.ToArray();
+            }
+        }
+        mutate(map);
+        using var outMs = new MemoryStream();
+        using (var outZip = new ZipArchive(outMs, ZipArchiveMode.Create, leaveOpen: true))
+        {
+            IEnumerable<string> keys = preserveOrder
+                ? order.Where(map.ContainsKey).Concat(map.Keys.Except(order, StringComparer.Ordinal))
+                : map.Keys;
+            foreach (var k in keys)
+            {
+                var entry = outZip.CreateEntry(k, CompressionLevel.Optimal);
+                using var s = entry.Open();
+                s.Write(map[k]);
+            }
+        }
+        return outMs.ToArray();
+    }
+
+    static OfdHClauseResult Clause(OfdHValidationReport report, string ruleId)
+        => report.Clauses.First(c => c.RuleId == ruleId);
+
+    static void PdfToOfdHSignedAndRoundTrip()
+    {
+        var font = File.ReadAllBytes(FontPath());
+        var pdf = BuildSimplePdf("0 0 0.8 rg 10 10 40 20 re f BT /F1 12 Tf 20 60 Td (AV) Tj ET");
+        var (_, leaf, trust) = CreateTrustChain();
+        var jsonBytes = SampleMr(OfdHMachineReadableFormat.Json, storeAsCustomTag: false).SerializeUtf8();
+
+        var options = new OfdHPackageOptions(SampleMetadata())
+        {
+            MachineReadable = SampleMr(OfdHMachineReadableFormat.Xml, storeAsCustomTag: true),
+            Attachments = [new OfdHAttachmentSpec("att-json", "record.json", "JSON", jsonBytes, Usage: "MachineReadable")],
+            Linearize = true
+        };
+
+        var unsignedOfdH = OfdToolkit.FromPdfToOfdHBytes(pdf, font, options);
+        var exportedPdf = OfdToolkit.ToPdfBytes(unsignedOfdH, new OfdPdfOptions(EmbedAttachments: true, EmbedCustomTags: true));
+        Yes(Encoding.ASCII.GetString(exportedPdf, 0, 5) == "%PDF-", "Expected PDF export header.");
+
+        var ofdH = OfdToolkit.FromPdfToOfdHBytes(pdf, font, options with { SignContainer = new OfdDigitalSignContainerOptions(LeafPriv, leaf) });
+        var info = OfdToolkit.ReadOfdHInfo(ofdH);
+        Eq("OFD-H", info.DocType);
+        Eq(1, info.PageCount);
+        Eq("P-20261221-001", info.Metadata?.PatientId);
+        Eq("临时医嘱单", info.Metadata?.RecordType);
+        Eq(1, info.CustomTagPaths.Count);
+        Eq(1, info.AttachmentNames.Count);
+        Eq(1, info.SignatureCount);
+        Yes(!info.IsEncrypted, "Signed OFD-H must not be encrypted.");
+        Yes(info.IsLinearized, "OFD-H output must be linearized.");
+
+        var report = OfdToolkit.ValidateOfdH(ofdH, trust);
+        var failed = report.Clauses.Where(c => c.Status == OfdHClauseStatus.Fail).Select(c => $"{c.RuleId}: {c.Summary}").ToArray();
+        Yes(report.AllRequiredPassed, "Expected OFD-H validation pass, failed: " + string.Join("; ", failed));
+        Eq(OfdHClauseStatus.Pass, Clause(report, "OFDH_DOC_TYPE").Status);
+        Eq(OfdHClauseStatus.Pass, Clause(report, "OFDH_LINEARIZATION").Status);
+        Eq(OfdHClauseStatus.Pass, Clause(report, "OFDH_SIGNATURE_COMPLIANCE").Status);
+        Eq(OfdHClauseStatus.Pass, Clause(report, "OFDH_MACHINE_READABLE").Status);
+        Yes(report.BaseArchiveReport is not null, "Expected BaseArchiveReport to be populated.");
+
+        // Ensure standard OfdToolkit read/export helpers work seamlessly with DocType="OFD-H" + CustomTags
+        Yes(OfdToolkit.ReadText(ofdH).Contains("AV", StringComparison.Ordinal), "Expected text AV.");
+        var pngs = OfdToolkit.ToPngPages(ofdH, new OfdImageOptions(Dpi: 50.8, FlattenSignatures: true));
+        Eq(1, pngs.Count);
+        var svgs = OfdToolkit.ToSvgPages(ofdH, new OfdSvgOptions(Dpi: 50.8, FlattenSignatures: true));
+        Eq(1, svgs.Count);
+        var sigReport = OfdToolkit.ValidateSignatures(ofdH, trust);
+        Yes(sigReport.AllValid && sigReport.CertificateTrustStatus == "VERIFIED", $"Expected valid signature after re-linearization, got {sigReport.CertificateTrustStatus}");
+    }
+
+    static void DoubleLayerScannedEmr()
+    {
+        var font = File.ReadAllBytes(FontPath());
+        var scanPng = PngEncoder.EncodeRgb(8, 8, new byte[8 * 8 * 3]);
+        var page = new OfdHDoubleLayerPage(
+            scanPng,
+            "PNG",
+            100,
+            140,
+            [new OfdHOcrWord("AV", 10, 20, 30, 8, FontSizeMm: 5)]);
+        var ofdH = OfdToolkit.CreateDoubleLayerOfdH([page], font, new OfdHPackageOptions(SampleMetadata("dl-001")));
+
+        var report = OfdToolkit.ValidateOfdH(ofdH);
+        var failed = report.Clauses.Where(c => c.Status == OfdHClauseStatus.Fail).Select(c => $"{c.RuleId}: {c.Summary}").ToArray();
+        Yes(report.AllRequiredPassed, "Expected double-layer OFD-H pass, failed: " + string.Join("; ", failed));
+        Eq(OfdHClauseStatus.Pass, Clause(report, "OFDH_DOUBLE_LAYER_CHECK").Status);
+        Yes(OfdToolkit.ReadText(ofdH).Contains("AV", StringComparison.Ordinal), "Expected invisible OCR text to be extractable.");
+
+        // Confirm Background image and Body invisible Stroke=false Fill=false TextObject in XML
+        using var reader = OfdReader.Open(new MemoryStream(ofdH));
+        var content = reader.ReadXmlPart("Doc_0/Pages/Page_0/Content.xml");
+        var layers = content.Root!.Element(Ofd + "Content")!.Elements(Ofd + "Layer").ToArray();
+        Eq(2, layers.Length);
+        Eq("Background", layers[0].Attribute("Type")?.Value);
+        Eq("Body", layers[1].Attribute("Type")?.Value);
+        var textObj = layers[1].Element(Ofd + "TextObject")!;
+        Eq("false", textObj.Attribute("Stroke")?.Value);
+        Eq("false", textObj.Attribute("Fill")?.Value);
+    }
+
+    static void NegativeClauseDetection()
+    {
+        var font = File.ReadAllBytes(FontPath());
+        var pdf = BuildSimplePdf("BT /F1 12 Tf 20 60 Td (AV) Tj ET");
+        var (_, leaf, trust) = CreateTrustChain();
+        var valid = OfdToolkit.FromPdfToOfdHBytes(pdf, font, new OfdHPackageOptions(SampleMetadata())
+        {
+            MachineReadable = SampleMr(OfdHMachineReadableFormat.Xml, storeAsCustomTag: true),
+            SignContainer = new OfdDigitalSignContainerOptions(LeafPriv, leaf)
+        });
+
+        // 1. Wrong DocType + multi-doc
+        var badRoot = RewriteZip(valid, map =>
+        {
+            var doc = XDocument.Parse(Encoding.UTF8.GetString(map["OFD.xml"]));
+            doc.Root!.SetAttributeValue("DocType", "OFD");
+            doc.Root!.Add(new XElement(doc.Root.Element(Ofd + "DocBody")!));
+            map["OFD.xml"] = OfdXml.Serialize(doc);
+        });
+        var repRoot = OfdToolkit.ValidateOfdH(badRoot);
+        Eq(OfdHClauseStatus.Fail, Clause(repRoot, "OFDH_DOC_TYPE").Status);
+        Eq(OfdHClauseStatus.Fail, Clause(repRoot, "OFDH_SINGLE_DOC").Status);
+
+        // 2. Missing required metadata
+        var badMeta = RewriteZip(valid, map =>
+        {
+            var doc = XDocument.Parse(Encoding.UTF8.GetString(map["OFD.xml"]));
+            doc.Root!.Element(Ofd + "DocBody")!.Element(Ofd + "DocInfo")!.Element(Ofd + "Author")?.Remove();
+            map["OFD.xml"] = OfdXml.Serialize(doc);
+        });
+        Eq(OfdHClauseStatus.Fail, Clause(OfdToolkit.ValidateOfdH(badMeta), "OFDH_METADATA_REQUIRED").Status);
+
+        // 3. Forbidden Permissions (§7.3.g)
+        var badPerms = RewriteZip(valid, map =>
+        {
+            var doc = XDocument.Parse(Encoding.UTF8.GetString(map["Doc_0/Document.xml"]));
+            doc.Root!.Add(OfdXml.Element("Permissions",
+                OfdXml.Element("Annot", "false"),
+                OfdXml.Element("Export", "false"),
+                OfdXml.Element("Signature", "false")));
+            map["Doc_0/Document.xml"] = OfdXml.Serialize(doc);
+        });
+        Eq(OfdHClauseStatus.Fail, Clause(OfdToolkit.ValidateOfdH(badPerms), "OFDH_PERMISSIONS").Status);
+
+        // 4. Encryptions.xml present (§8.b)
+        var badEnc = RewriteZip(valid, map => map["Encryptions.xml"] = Encoding.UTF8.GetBytes("<ofd:Encryptions xmlns:ofd=\"http://www.ofdspec.org/2016\"/>"));
+        Eq(OfdHClauseStatus.Fail, Clause(OfdToolkit.ValidateOfdH(badEnc), "OFDH_ARCHIVE_DECRYPTED").Status);
+
+        // 5. Disallowed image format (GIF) in DocumentRes (§7.2.d)
+        var badImg = RewriteZip(valid, map =>
+        {
+            XDocument res;
+            if (map.TryGetValue("Doc_0/DocumentRes.xml", out var resBytes))
+            {
+                res = XDocument.Parse(Encoding.UTF8.GetString(resBytes));
+            }
+            else
+            {
+                res = OfdXml.Document(OfdXml.Element("Res", new XAttribute("BaseLoc", "Res")));
+                var doc = XDocument.Parse(Encoding.UTF8.GetString(map["Doc_0/Document.xml"]));
+                doc.Root!.Element(Ofd + "CommonData")!.Add(OfdXml.Element("DocumentRes", "DocumentRes.xml"));
+                map["Doc_0/Document.xml"] = OfdXml.Serialize(doc);
+            }
+            var mm = res.Root!.Element(Ofd + "MultiMedias") ?? new XElement(Ofd + "MultiMedias");
+            if (mm.Parent is null) res.Root!.Add(mm);
+            mm.Add(OfdXml.Element("MultiMedia",
+                new XAttribute("ID", "9999"),
+                new XAttribute("Type", "Image"),
+                new XAttribute("Format", "GIF"),
+                OfdXml.Element("MediaFile", "bad.gif")));
+            map["Doc_0/DocumentRes.xml"] = OfdXml.Serialize(res);
+            map["Doc_0/Res/bad.gif"] = Encoding.ASCII.GetBytes("GIF89a");
+        });
+        Eq(OfdHClauseStatus.Fail, Clause(OfdToolkit.ValidateOfdH(badImg), "OFDH_IMAGE_FORMAT").Status);
+
+        // 6. Malformed machine-readable XML missing §7.5.c sections
+        var badMr = RewriteZip(valid, map =>
+        {
+            map["Doc_0/Tags/CustomTag_EMR.xml"] = Encoding.UTF8.GetBytes("<MedicalRecordData><OnlyPartial>x</OnlyPartial></MedicalRecordData>");
+        });
+        Eq(OfdHClauseStatus.Fail, Clause(OfdToolkit.ValidateOfdH(badMr), "OFDH_MACHINE_READABLE").Status);
+
+        // 7. Invalid UTF-8 machine-readable bytes
+        var badUtf8 = RewriteZip(valid, map =>
+        {
+            map["Doc_0/Tags/CustomTag_EMR.xml"] = [0xFF, 0xFE, 0x80, 0x81];
+        });
+        Eq(OfdHClauseStatus.Fail, Clause(OfdToolkit.ValidateOfdH(badUtf8), "OFDH_MACHINE_READABLE").Status);
+
+        // 8. Tampered signed OFD-H
+        var tampered = RewriteZip(valid, map =>
+        {
+            var pagePath = map.Keys.First(k => k.EndsWith("/Content.xml", StringComparison.Ordinal));
+            var txt = Encoding.UTF8.GetString(map[pagePath]).Replace("AV", "XX", StringComparison.Ordinal);
+            map[pagePath] = Encoding.UTF8.GetBytes(txt);
+        }, preserveOrder: true);
+        Eq(OfdHClauseStatus.Fail, Clause(OfdToolkit.ValidateOfdH(tampered, trust), "OFDH_SIGNATURE_COMPLIANCE").Status);
+    }
+
+    static void ExternalAndHistoryAttachments()
+    {
+        var font = File.ReadAllBytes(FontPath());
+        var pdf = BuildSimplePdf("BT /F1 12 Tf 20 60 Td (AV) Tj ET");
+        var options = new OfdHPackageOptions(SampleMetadata("hist-001"))
+        {
+            Attachments =
+            [
+                new OfdHAttachmentSpec("ext-dicom", "ct-series.dcm", "DICOM", Content: null, ExternalUri: "https://emr.example.invalid/media/ct-series.dcm", Usage: "ExternalMedia")
+            ]
+        };
+        var ofdH = OfdToolkit.FromPdfToOfdHBytes(pdf, font, options);
+        var withHistory = OfdHPackager.AppendHistoryAttachment(ofdH, "v1", Encoding.UTF8.GetBytes("<rev>v1</rev>"), "XML");
+
+        var report = OfdToolkit.ValidateOfdH(withHistory);
+        var failed = report.Clauses.Where(c => c.Status == OfdHClauseStatus.Fail).Select(c => $"{c.RuleId}: {c.Summary}").ToArray();
+        Yes(report.AllRequiredPassed, "Expected external+history OFD-H pass, failed: " + string.Join("; ", failed));
+        Eq(OfdHClauseStatus.Pass, Clause(report, "OFDH_VERSION_HISTORY").Status);
+
+        var info = OfdToolkit.ReadOfdHInfo(withHistory);
+        Eq(2, info.AttachmentNames.Count);
+        Yes(info.AttachmentNames.Contains("ct-series.dcm"), "Expected external attachment metadata.");
+        Yes(info.AttachmentNames.Any(n => n.StartsWith("History_v1", StringComparison.Ordinal)), "Expected history attachment.");
+    }
+}

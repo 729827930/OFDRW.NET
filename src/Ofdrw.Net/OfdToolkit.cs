@@ -2,6 +2,7 @@ using System.Text;
 using Ofdrw.Converter;
 using Ofdrw.Core;
 using Ofdrw.Layout;
+using Ofdrw.Medical;
 using Ofdrw.Packaging;
 using Ofdrw.Reader;
 using Ofdrw.Tool;
@@ -220,7 +221,8 @@ public static class OfdToolkit
         options ??= new OfdPdfOptions();
         var pdfOpts = new PdfExportOptions(options.FlattenAnnotations, options.EmbedAttachments, options.EmbedCustomTags)
         {
-            FlattenSignatures = options.FlattenSignatures
+            FlattenSignatures = options.FlattenSignatures,
+            AllowExtendedDocTypes = true
         };
         return PdfExporter.BuildWithOptions(reader, pdfOpts, options.DocumentIndex);
     }
@@ -245,7 +247,8 @@ public static class OfdToolkit
             PixelsPerMillimeter: DpiToPpm(options.Dpi),
             Rotation: options.Rotation)
         {
-            FlattenSignatures = options.FlattenSignatures
+            FlattenSignatures = options.FlattenSignatures,
+            OmitCustomTags = true
         };
         var pages = CanvasPngExporter.Build(reader, opts);
         return Array.AsReadOnly(pages.Select(p => new OfdRenderedPage(p.Info.PageIndex, p.Info.Width, p.Info.Height, ".png", p.GetPngBytes())).ToArray());
@@ -272,7 +275,8 @@ public static class OfdToolkit
             Rotation: options.Rotation)
         {
             Quality = options.Quality,
-            FlattenSignatures = options.FlattenSignatures
+            FlattenSignatures = options.FlattenSignatures,
+            OmitCustomTags = true
         };
         var pages = CanvasJpegExporter.Build(reader, opts);
         return Array.AsReadOnly(pages.Select(p => new OfdRenderedPage(p.Info.PageIndex, p.Info.Width, p.Info.Height, ".jpg", p.GetJpegBytes())).ToArray());
@@ -298,7 +302,8 @@ public static class OfdToolkit
             PixelsPerMillimeter: DpiToPpm(options.Dpi),
             Rotation: options.Rotation)
         {
-            FlattenSignatures = options.FlattenSignatures
+            FlattenSignatures = options.FlattenSignatures,
+            OmitCustomTags = true
         };
         var pages = CanvasBmpExporter.Build(reader, opts);
         return Array.AsReadOnly(pages.Select(p => new OfdRenderedPage(p.Info.PageIndex, p.Info.Width, p.Info.Height, ".bmp", p.GetBmpBytes())).ToArray());
@@ -316,7 +321,10 @@ public static class OfdToolkit
         var ppm = DpiToPpm(options.Dpi);
         var svgOpts = new SvgPageOptions(options.DocumentIndex, ppm, options.FlattenAnnotations)
         {
-            FlattenSignatures = options.FlattenSignatures
+            FlattenSignatures = options.FlattenSignatures,
+            AllowExtendedDocTypes = true,
+            OmitCustomTags = true,
+            OmitAttachments = true
         };
         var list = new List<OfdRenderedPage>(pageNumbers.Length);
         foreach (var pageNo in pageNumbers)
@@ -610,4 +618,54 @@ public static class OfdToolkit
         ArgumentNullException.ThrowIfNull(ofdBytes);
         return OfdArchiveNormalizer.Normalize(ofdBytes, ArchiveNormalizationOptions.OfdAStrict);
     }
+
+    // -------------------------------------------------------------------------
+    // OFD-H (GB/T 48666-2026) electronic medical record packaging & validation
+    // -------------------------------------------------------------------------
+
+    /// <summary>Converts a PDF byte array into a GB/T 48666-2026 (OFD-H) byte array.</summary>
+    public static byte[] FromPdfToOfdHBytes(
+        byte[] pdfBytes,
+        byte[] fallbackFontBytes,
+        OfdHPackageOptions options,
+        Func<PdfFontReference, PdfResolvedFont?>? fontResolver = null,
+        string? pdfPassword = null)
+    {
+        ArgumentNullException.ThrowIfNull(pdfBytes);
+        ArgumentNullException.ThrowIfNull(fallbackFontBytes);
+        return OfdHPackager.ConvertPdfToOfdH(pdfBytes, fallbackFontBytes, options, fontResolver, pdfPassword);
+    }
+
+    /// <summary>Converts a PDF file into a GB/T 48666-2026 (OFD-H) file.</summary>
+    public static void FromPdfToOfdH(
+        string inputPdfPath,
+        string outputOfdPath,
+        byte[] fallbackFontBytes,
+        OfdHPackageOptions options,
+        Func<PdfFontReference, PdfResolvedFont?>? fontResolver = null,
+        bool overwrite = true,
+        string? pdfPassword = null)
+        => WriteFileAtomic(outputOfdPath, FromPdfToOfdHBytes(File.ReadAllBytes(inputPdfPath), fallbackFontBytes, options, fontResolver, pdfPassword), overwrite);
+
+    /// <summary>Packages an existing unsigned, unencrypted single-document OFD byte array as GB/T 48666-2026 OFD-H.</summary>
+    public static byte[] PackageAsOfdH(byte[] sourceOfdBytes, OfdHPackageOptions options)
+        => OfdHPackager.PackageFromOfd(sourceOfdBytes, options);
+
+    /// <summary>Creates a double-layer scanned EMR OFD-H (Background scan image + invisible Body OCR text layer).</summary>
+    public static byte[] CreateDoubleLayerOfdH(
+        IReadOnlyList<OfdHDoubleLayerPage> pages,
+        byte[] embeddedFontBytes,
+        OfdHPackageOptions options)
+    {
+        ArgumentNullException.ThrowIfNull(embeddedFontBytes);
+        return OfdHPackager.CreateDoubleLayerOfdH(pages, embeddedFontBytes, options);
+    }
+
+    /// <summary>Evaluates an OFD-H byte array against GB/T 48666-2026 compliance clauses.</summary>
+    public static OfdHValidationReport ValidateOfdH(byte[] ofdHBytes, OfdTrustVerificationOptions? trust = null)
+        => OfdHValidator.Validate(ofdHBytes, trust);
+
+    /// <summary>Reads summary metadata, structure pointers, encryption, and linearization state from an OFD-H byte array.</summary>
+    public static OfdHDocumentInfo ReadOfdHInfo(byte[] ofdHBytes)
+        => OfdHPackager.ReadInfo(ofdHBytes);
 }

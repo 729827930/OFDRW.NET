@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>Pure .NET GB/T 48666-2026 (OFD-H) electronic medical record fixed-layout document packaging, double-layer OCR builder, machine-readable XML/JSON payload, and clause-by-clause compliance validator.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Ofdrw.Core/Ofdrw.Core.csproj" />
+    <ProjectReference Include="../Ofdrw.Packaging/Ofdrw.Packaging.csproj" />
+    <ProjectReference Include="../Ofdrw.Font/Ofdrw.Font.csproj" />
+    <ProjectReference Include="../Ofdrw.Imaging/Ofdrw.Imaging.csproj" />
+    <ProjectReference Include="../Ofdrw.Reader/Ofdrw.Reader.csproj" />
+    <ProjectReference Include="../Ofdrw.Writer/Ofdrw.Writer.csproj" />
+    <ProjectReference Include="../Ofdrw.Converter/Ofdrw.Converter.csproj" />
+    <ProjectReference Include="../Ofdrw.Archive/Ofdrw.Archive.csproj" />
+    <ProjectReference Include="../Ofdrw.Sign/Ofdrw.Sign.csproj" />
+    <ProjectReference Include="../Ofdrw.Tool/Ofdrw.Tool.csproj" />
+  </ItemGroup>
+</Project>

@@ -13,7 +13,7 @@ public sealed record ArchiveIssue(string Rule, ArchiveIssueSeverity Severity, st
 public sealed record ArchiveRuleResult(string Rule, string Scope, ArchiveRuleStatus Status, IReadOnlyList<ArchiveIssue> Issues);
 public sealed record ArchiveCheckUsage(int XmlParts, long XmlBytes, int XmlNodes, int References, int Issues)
 {public int ImageParts {get;init;}public long ImageBytesReserved {get;init;}public int HeaderBytesInspected {get;init;}}
-public sealed record ArchiveCheckLimits(int MaxXmlParts=256,long MaxXmlPartBytes=2*1024*1024,long MaxXmlBytes=16*1024*1024,int MaxXmlNodes=100000,int MaxXmlDepth=64,int MaxReferences=4096,int MaxIssues=256){public int MaxImageParts {get;init;}=128;public long MaxImagePartBytes {get;init;}=8*1024*1024;public long MaxImageBytes {get;init;}=32*1024*1024;public int MaxReferenceDepth {get;init;}=16;}
+public sealed record ArchiveCheckLimits(int MaxXmlParts=256,long MaxXmlPartBytes=2*1024*1024,long MaxXmlBytes=16*1024*1024,int MaxXmlNodes=100000,int MaxXmlDepth=64,int MaxReferences=4096,int MaxIssues=256){public int MaxImageParts {get;init;}=128;public long MaxImagePartBytes {get;init;}=8*1024*1024;public long MaxImageBytes {get;init;}=32*1024*1024;public int MaxReferenceDepth {get;init;}=16;public bool AllowSignedInput {get;init;}}
 public sealed record ArchiveImageObservation(string Part,string? DetectedFormat,long UncompressedBytes,int HeaderBytesInspected);
 public sealed record ArchivePreflightReport(string Scope, bool FullConformanceChecked, bool EvaluationCompleted, bool SelectedRulesPassed,
     string CryptographicSignatureStatus, IReadOnlyList<ArchiveRuleResult> Rules, IReadOnlyList<string> NotImplementedRules, ArchiveCheckUsage Usage)
@@ -65,7 +65,7 @@ public static partial class OfdArchivePreflight
         if(requested is not null)
         {if(requested.Count<1||requested.Count>Implemented.Length)throw new ArgumentOutOfRangeException(nameof(requested));foreach(var id in requested)if(id is null||!Implemented.Any(r=>r.Id==id)||!selected.Add(id))throw new ArgumentException("Unknown, duplicate or non-exact archive rule.",nameof(requested));}
         var root=c.Xml("OFD.xml","OFD");var bodies=root.Elements(OfdXml.Namespace+"DocBody").ToArray();if(bodies.Length is <1 or >64)throw new InvalidDataException("Archive preflight requires1..64 declared document bodies.");
-        if(bodies.Any(b=>b.Elements().Any(e=>e.Name.LocalName=="Signatures"))&&!(requested is not null&&selected.SetEquals(["SIGNATURE"])))throw new NotSupportedException("Signed input is admitted only for explicit SIGNATURE-only index diagnostics; other archive scopes do not inspect signed input or payloads.");
+        if(!c.AllowSignedInput&&bodies.Any(b=>b.Elements().Any(e=>e.Name.LocalName=="Signatures"))&&!(requested is not null&&selected.SetEquals(["SIGNATURE"])))throw new NotSupportedException("Signed input is admitted only for explicit SIGNATURE-only index diagnostics; other archive scopes do not inspect signed input or payloads.");
         var results=new List<ArchiveRuleResult>();
         foreach(var rule in Implemented.OrderBy(r=>r.Id,StringComparer.Ordinal))
         {
@@ -249,6 +249,7 @@ public static partial class OfdArchivePreflight
         private long bytes,imageBytes;private int nodes,references,issues,headerBytes;private string? documentPath;private XElement? document;private IReadOnlyList<Resource>? resources;private IReadOnlyList<AnnotationPart>? annotationParts;private IReadOnlyList<GraphicsPage>? graphicsPages;
         internal HashSet<string> Parts {get;}
         internal int MaxReferenceDepth=>limits.MaxReferenceDepth;
+        internal bool AllowSignedInput=>limits.AllowSignedInput;
         internal ArchiveCheckUsage Usage=>new(xml.Count+errors.Count,bytes,nodes,references,issues){ImageParts=imageHeaders.Count+imageErrors.Count,ImageBytesReserved=imageBytes,HeaderBytesInspected=headerBytes};
         internal IReadOnlyList<ArchiveImageObservation> ImageObservations=>Array.AsReadOnly(imageHeaders.Values.ToArray());
         internal Context(Func<string,long> length,Func<string,long,byte[]> read,IReadOnlyList<string> parts,ArchiveCheckLimits limits)

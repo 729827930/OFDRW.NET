@@ -16,7 +16,9 @@ public sealed record CanvasJpegOptions(int DocumentIndex=0,IReadOnlyList<int>? P
     public long MaxEncodingWork {get;init;}=1024L*1024*1024;
     /// <summary>Opt-in visual StampAnnot/SESeal picture composition on signed OFDs without signature verification.</summary>
     public bool FlattenSignatures {get;init;}
-    internal CanvasPngOptions RasterOptions()=>new(DocumentIndex,PageIndexes,PixelsPerMillimeter,Rotation,IndexBase,MaxTotalPixels,MaxOutputBytes){Background=Background,FlattenSignatures=FlattenSignatures};
+    /// <summary>Explicitly omit document CustomTags XML when rendering static raster output.</summary>
+    public bool OmitCustomTags {get;init;}
+    internal CanvasPngOptions RasterOptions()=>new(DocumentIndex,PageIndexes,PixelsPerMillimeter,Rotation,IndexBase,MaxTotalPixels,MaxOutputBytes){Background=Background,FlattenSignatures=FlattenSignatures,OmitCustomTags=OmitCustomTags};
 }
 public sealed record JpegPageInfo(int PageIndex,int Width,int Height,int Rotation,double PixelsPerMillimeter,int DensityDpi,int Quality,string EntryName,int Bytes,string SHA256,long EncodingWork);
 /// <summary>Owned encoded bytes; GetJpegBytes returns a fresh caller-owned copy.</summary>

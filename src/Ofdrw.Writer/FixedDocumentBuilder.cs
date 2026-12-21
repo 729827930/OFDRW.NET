@@ -26,6 +26,10 @@ public sealed partial class FixedDocumentBuilder
     public OfdViewPreferences? ViewPreferences {get;set;}
     /// <summary>When true, subsets embedded TrueType fonts during <see cref="BuildPackage"/> to glyphs actually referenced by pages/templates.</summary>
     public bool AutoSubsetEmbeddedFonts { get; set; }
+    /// <summary>OFD root DocType attribute (defaults to <c>"OFD"</c>; set to <c>"OFD-H"</c> for GB/T 48666-2026 EMR or <c>"OFD-A"</c> for archive).</summary>
+    public string DocType { get; set; } = "OFD";
+    /// <summary>When true, orders ZIP entries linearly per GB/T 48666-2026 §6.1.3.</summary>
+    public bool LinearizePackage { get; set; }
 
     public FixedDocumentBuilder(DocumentInfo? info = null, Box? defaultPageBox = null)
     {
@@ -198,8 +202,8 @@ public sealed partial class FixedDocumentBuilder
         var document = new OfdDocument(lastId, DefaultPageBox,
             pages.Select((p, index) => new PageReference(p.Id, $"Pages/Page_{index}/Content.xml")),
             fonts.Count == 0 && drawingParameters.Count == 0 && colorSpaces.Count == 0 && composites.Count == 0 ? [] : ["PublicRes.xml"], media.Count == 0 ? [] : ["DocumentRes.xml"], templates.Select(t => t.Definition),attachments:attachments.Count==0?null:"Attachments.xml",navigation:navigation){Permissions=Permissions,ViewPreferences=ViewPreferences};
-        var package = new OfdPackageBuilder()
-            .AddXml("OFD.xml", new OfdRoot([new DocumentBody(Info, "Doc_0/Document.xml")]).ToXml())
+        var package = new OfdPackageBuilder { LinearizeEntries = LinearizePackage }
+            .AddXml("OFD.xml", new OfdRoot([new DocumentBody(Info, "Doc_0/Document.xml")], docType: DocType).ToXml())
             .AddXml("Doc_0/Document.xml", document.ToXml());
         if (fonts.Count > 0 || drawingParameters.Count > 0 || colorSpaces.Count > 0 || composites.Count > 0)
         {
