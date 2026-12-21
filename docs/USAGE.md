@@ -372,6 +372,33 @@ OfdToolkit.ToHtml("doc.ofd", "preview.html", new OfdHtmlOptions(WidthPixels: 100
 
 如需导出**含内嵌 TrueType 字体可搜索 PDF** 或**含可选 `<text>` 元素的 SVG**，请直接调用底层 `PdfExporter.BuildWithOptions`（`PdfExportOptions.EmbedTrueTypeFonts = true`）或 `SvgPageExporter.Build`（`SvgPageOptions.EmitTextElements = true`）。
 
+### 6.1 高级图形、群组透明、Gouraud 渐变与交互式 PDF 批注
+
+```csharp
+using Ofdrw.Converter;
+using Ofdrw.Core;
+using Ofdrw.Graphics;
+using Ofdrw.Reader;
+
+using var reader = OfdReader.Open("advanced.ofd");
+
+// 1. 开启离屏群组透明、逐色标 Alpha 渐变、非同心焦点径向渐变、Gouraud 网格与多对象/位图 Pattern 渲染
+byte[] rgb = PageRasterizer.RenderWithOptions(reader, 1, 800, 800, new PageRasterOptions
+{
+    EnableAdvancedGraphics = true
+});
+
+// 2. 导出含 ShadingType 3/4/5 与交互式 /Annots（/Ink /PolyLine /Polygon）的 PDF
+byte[] pdf = PdfExporter.BuildWithOptions(reader, new PdfExportOptions
+{
+    EnableAdvancedGraphics = true,
+    ExportInteractiveAnnotations = true
+});
+
+// 3. 导出含 <g opacity>、stop-opacity、fx/fy 与 <pattern> 的 SVG
+string svg = SvgAdvancedGraphicsExporter.BuildPageSvg(reader, 1);
+```
+
 ---
 
 ## 7. 合并、提取、删除、旋转、水印与叠加

@@ -39,7 +39,7 @@
 | `M03` | 国际算法签章扩展（RSA / ECDSA CMS SignedData） | Java `ofdrw-sign` 对齐 | `Ofdrw.Sign`, `Ofdrw.Net` | P1 / 中低 | `[x] 已完成` |
 | `M04` | PDF → OFD 宽容度升级（畸形容错、AcroForm 表单、Type3 字体与软遮罩） | Java `ofdrw-converter` 对齐 | `Ofdrw.Converter` | P1 / 高 | `[x] 已完成` |
 | `M05` | 流式排版进阶与轻量 Markdown / HTML → OFD | Java `ofdrw-layout` / `converter` 对齐 | `Ofdrw.Layout`, `Ofdrw.Converter`, `Ofdrw.Net` | P1 / 中高 | `[x] 已完成` |
-| `M06` | 高级图形、群组透明、Gouraud 渐变与扩展批注 | Java `core` / `graphics` / `converter` 对齐 | `Ofdrw.Core`, `Ofdrw.Graphics`, `Ofdrw.Reader`, `Ofdrw.Converter` | P2 / 高 | `[ ] 待开始` |
+| `M06` | 高级图形、群组透明、Gouraud 渐变与扩展批注 | Java `core` / `graphics` / `converter` 对齐 | `Ofdrw.Core`, `Ofdrw.Graphics`, `Ofdrw.Reader`, `Ofdrw.Converter` | P2 / 高 | `[x] 已完成` |
 | `M07` | 可变 DOM 包装与多文档（`Doc_0`/`Doc_1`...）编辑支持 | Java `ofdrw-core` / `pkg` / `tool` 对齐 | `Ofdrw.Core`, `Ofdrw.Packaging`, `Ofdrw.Tool` | P2 / 中高 | `[ ] 待开始` |
 | `M08` | 流式 ZIP64 大文件容器读写 | Java `ofdrw-pkg` / OFD-H 大归档增强 | `Ofdrw.Packaging`, `Ofdrw.Medical` | P2 / 中高 | `[ ] 待开始` |
 | `M09` | 纯托管 JPEG2000（JP2 / J2K）静态图像解码器 | OFD-H §7.2.d / PDF `/JPXDecode` | `Ofdrw.Imaging`, `Ofdrw.Graphics`, `Ofdrw.Converter` | P3 / 高 | `[ ] 待开始` |
@@ -159,12 +159,12 @@
   - `src/Ofdrw.Graphics/PageRasterizer.cs`、`src/Ofdrw.Graphics/ExactPatternSampler.cs`
   - `src/Ofdrw.Reader/`、`src/Ofdrw.Converter/PdfExporter.cs`、`src/Ofdrw.Converter/SvgPageExporter.cs`
 - **具体交付清单**：
-  - [ ] `PageBlock` / `CompositeObject` 群组透明（Group Opacity）：基于有界离屏画布完成组内合成后统一应用组 Alpha。
-  - [ ] 非对称径向/轴向渐变扩展：支持逐色标（Per-stop）Alpha 渐变与非同心焦点径向渐变。
-  - [ ] Gouraud 网格渐变（`GouraudShading` / `LaGouraudShading`）纯托管光栅化与 PDF Shading 映射。
-  - [ ] 复杂多对象与含位图的平铺图案（Tiling `Pattern`）采样及 SVG/PDF 导出。
-  - [ ] 扩展批注类型：手写墨迹（`Ink`）、折线（`Polyline`）、多边形（`Polygon`）批注读写与外观渲染。
-  - [ ] 可选交互式 PDF 批注导出（`/Annots` 映射），保留默认静态扁平化行为不变。
+  - [x] `PageBlock` / `CompositeObject` 群组透明（Group Opacity）：基于有界离屏画布完成组内合成后统一应用组 Alpha。
+  - [x] 非对称径向/轴向渐变扩展：支持逐色标（Per-stop）Alpha 渐变与非同心焦点径向渐变。
+  - [x] Gouraud 网格渐变（`GouraudShading` / `LaGouraudShading`）纯托管光栅化与 PDF Shading 映射。
+  - [x] 复杂多对象与含位图的平铺图案（Tiling `Pattern`）采样及 SVG/PDF 导出。
+  - [x] 扩展批注类型：手写墨迹（`Ink`）、折线（`Polyline`）、多边形（`Polygon`）批注读写与外观渲染。
+  - [x] 可选交互式 PDF 批注导出（`/Annots` 映射），保留默认静态扁平化行为不变。
 - **验收标准**：
   - 群组透明结果满足组内遮挡后统一透明语义（与逐元素乘 Alpha 可区分验证）。
   - 网格渐变、多对象 Pattern 与 `Ink` 批注完成读写往返、Native/PDF/SVG 导出及资源预算限制测试。

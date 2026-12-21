@@ -15,6 +15,9 @@ public sealed record PageRasterOptions(int DocumentIndex=0,StrokeBoundaryRule St
     public Rgba Background {get;init;}=new(255,255,255);
     public ImageSourceMode ImageSources {get;init;}=ImageSourceMode.RejectSubstitution;
     public TextAdvanceMode TextAdvances {get;init;}=TextAdvanceMode.DeclaredOffsets;
+    /// <summary>Opt-in advanced rendering: true offscreen group opacity (<c>PageBlock</c>/<c>CompositeObject</c>),
+    /// Gouraud/LaGouraud mesh shading, per-stop alpha / focal radial gradients, and multi-object/image tiling patterns.</summary>
+    public bool EnableAdvancedGraphics {get;init;}
 }
 
 /// <summary>Managed 8x supersampled RGB preview: filled paths, embedded unhinted glyf/CFF
@@ -25,7 +28,11 @@ public static class PageRasterizer
     private const int Samples=8;
     private const int MaxTilePixels=32*1024;
     public static byte[] RenderWithOptions(OfdReader reader,int pageNumber,int width,int height,PageRasterOptions options)
-    {ArgumentNullException.ThrowIfNull(reader);ArgumentNullException.ThrowIfNull(options);return RenderCore(reader,pageNumber,width,height,options.DocumentIndex,null,options.StrokeBoundaries,options.Background,options.TextAdvances,options.ImageSources,options.QuadrantRoundStrokes);}
+    {
+        ArgumentNullException.ThrowIfNull(reader);ArgumentNullException.ThrowIfNull(options);
+        if(options.EnableAdvancedGraphics)return AdvancedGraphicsRenderer.RenderPage(reader,pageNumber,width,height,options);
+        return RenderCore(reader,pageNumber,width,height,options.DocumentIndex,null,options.StrokeBoundaries,options.Background,options.TextAdvances,options.ImageSources,options.QuadrantRoundStrokes);
+    }
     public static byte[] RenderAtPixelsPerMillimeterWithOptions(OfdReader reader,int pageNumber,double pixelsPerMillimeter,PageRasterOptions options)
     {ArgumentNullException.ThrowIfNull(reader);ArgumentNullException.ThrowIfNull(options);var size=SizeAtPixelsPerMillimeter(reader.GetPageBox(pageNumber,options.DocumentIndex),pixelsPerMillimeter);return RenderCore(reader,pageNumber,size.Width,size.Height,options.DocumentIndex,pixelsPerMillimeter,options.StrokeBoundaries,options.Background,options.TextAdvances,options.ImageSources,options.QuadrantRoundStrokes);}
     public static byte[] Render(OfdReader reader,int pageNumber,int width,int height,int documentIndex=0)

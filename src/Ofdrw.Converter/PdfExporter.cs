@@ -34,6 +34,10 @@ public sealed record PdfExportOptions(bool FlattenAnnotations=false,bool EmbedAt
     public bool EmbedTrueTypeFonts {get;init;}
     /// <summary>Opt-in support for exporting <c>OFD-A</c> and <c>OFD-H</c> (GB/T 48666-2026) documents alongside <c>OFD</c>.</summary>
     public bool AllowExtendedDocTypes {get;init;}
+    /// <summary>Opt-in interactive PDF <c>/Annots</c> export for <c>Ink</c>, <c>PolyLine</c>, and <c>Polygon</c> annotations.</summary>
+    public bool ExportInteractiveAnnotations {get;init;}
+    /// <summary>Opt-in advanced graphics export (Gouraud/LaGouraud Type 4/5 mesh shadings and non-concentric Type 3 radial shadings).</summary>
+    public bool EnableAdvancedGraphics {get;init;}
 }
 
 /// <summary>Bounded original PDF1.7 export: visible vector glyph Forms plus an invisible Type3/Unicode
@@ -44,7 +48,7 @@ public static class PdfExporter
     private const double PointsPerMm=72d/25.4;
     public static byte[] Build(OfdReader reader,int? documentIndex=null,bool flattenAnnotations=false,bool embedAttachments=false) => new Export(reader,flattenAnnotations,embedAttachments,false).Build(documentIndex);
     public static byte[] BuildWithOptions(OfdReader reader,PdfExportOptions options,int? documentIndex=null)
-    {ArgumentNullException.ThrowIfNull(options);return new Export(reader,options.FlattenAnnotations,options.EmbedAttachments,options.EmbedCustomTags,options.PageIndexes,options.TextAdvances,options.RoundDots,options.RoundDotFlatnessMm,options.NamespaceBookmarks,options.ImageSources,options.OmitDocumentExtensions,options.FlattenSignatures,options.EmbedTrueTypeFonts,options.AllowExtendedDocTypes).Build(documentIndex);}
+    {ArgumentNullException.ThrowIfNull(options);return new Export(reader,options.FlattenAnnotations,options.EmbedAttachments,options.EmbedCustomTags,options.PageIndexes,options.TextAdvances,options.RoundDots,options.RoundDotFlatnessMm,options.NamespaceBookmarks,options.ImageSources,options.OmitDocumentExtensions,options.FlattenSignatures,options.EmbedTrueTypeFonts,options.AllowExtendedDocTypes,options.ExportInteractiveAnnotations,options.EnableAdvancedGraphics).Build(documentIndex);}
     public static void WriteWithOptions(OfdReader reader,Stream output,PdfExportOptions options,int? documentIndex=null)
     {ArgumentNullException.ThrowIfNull(output);var bytes=BuildWithOptions(reader,options,documentIndex);output.Write(bytes);}
     public static void WriteWithOptions(OfdReader reader,string path,PdfExportOptions options,int? documentIndex=null)
@@ -91,6 +95,9 @@ public static class PdfExporter
         private readonly bool flattenSignatures;
         private readonly bool embedTrueTypeFonts;
         private readonly bool allowExtendedDocTypes;
+        private readonly bool exportInteractiveAnnotations;
+        private readonly bool enableAdvancedGraphics;
+        private readonly Dictionary<int, List<int>> interactiveAnnotsByPage = [];
         private sealed class TtfEmbedEntry(string name,int fontId,Ofdrw.Font.SfntFont font,byte[] rawBytes)
         {
             internal readonly string Name=name;
@@ -123,7 +130,7 @@ public static class PdfExporter
         private readonly ImageSourceMode imageSources;
         private long work,imagePixels;
         private int objectCount;
-        internal Export(OfdReader reader,bool flattenAnnotations,bool embedAttachments,bool embedCustomTags,IReadOnlyList<int>? pageIndexes=null,TextAdvanceMode textAdvances=TextAdvanceMode.DeclaredOffsets,PdfRoundDotMode roundDots=PdfRoundDotMode.PdfDashes,double? roundDotFlatness=null,bool namespaceBookmarks=false,ImageSourceMode imageSources=ImageSourceMode.RejectSubstitution,bool omitDocumentExtensions=false,bool flattenSignatures=false,bool embedTrueTypeFonts=false,bool allowExtendedDocTypes=false)
+        internal Export(OfdReader reader,bool flattenAnnotations,bool embedAttachments,bool embedCustomTags,IReadOnlyList<int>? pageIndexes=null,TextAdvanceMode textAdvances=TextAdvanceMode.DeclaredOffsets,PdfRoundDotMode roundDots=PdfRoundDotMode.PdfDashes,double? roundDotFlatness=null,bool namespaceBookmarks=false,ImageSourceMode imageSources=ImageSourceMode.RejectSubstitution,bool omitDocumentExtensions=false,bool flattenSignatures=false,bool embedTrueTypeFonts=false,bool allowExtendedDocTypes=false,bool exportInteractiveAnnotations=false,bool enableAdvancedGraphics=false)
         {
             if(!Enum.IsDefined(imageSources))throw new ArgumentOutOfRangeException(nameof(imageSources));this.imageSources=imageSources;
             if(!Enum.IsDefined(roundDots))throw new ArgumentOutOfRangeException(nameof(roundDots));this.roundDots=roundDots;
@@ -132,7 +139,7 @@ public static class PdfExporter
             ArgumentNullException.ThrowIfNull(reader);var count=pageIndexes?.Count??0;
             if(count is<0 or>1000)throw new InvalidDataException("PDF selection occurrence limit1000 exceeded.");
             if(count>0){selectedPages=new int[count];for(var i=0;i<count;i++){var n=pageIndexes![i];if(n<0)throw new ArgumentOutOfRangeException(nameof(pageIndexes),"PDF page indexes start at zero.");selectedPages[i]=n;}}
-            this.reader=reader;this.flattenAnnotations=flattenAnnotations;this.embedAttachments=embedAttachments;this.embedCustomTags=embedCustomTags;this.omitDocumentExtensions=omitDocumentExtensions;this.flattenSignatures=flattenSignatures;this.embedTrueTypeFonts=embedTrueTypeFonts;this.allowExtendedDocTypes=allowExtendedDocTypes;fonts=new(file,Charge,textAdvances);attachments=new(file,reader);navigation=new(file,reader,namespaceBookmarks);links=new(file,reader,navigation);
+            this.reader=reader;this.flattenAnnotations=flattenAnnotations;this.embedAttachments=embedAttachments;this.embedCustomTags=embedCustomTags;this.omitDocumentExtensions=omitDocumentExtensions;this.flattenSignatures=flattenSignatures;this.embedTrueTypeFonts=embedTrueTypeFonts;this.allowExtendedDocTypes=allowExtendedDocTypes;this.exportInteractiveAnnotations=exportInteractiveAnnotations;this.enableAdvancedGraphics=enableAdvancedGraphics;fonts=new(file,Charge,textAdvances);attachments=new(file,reader);navigation=new(file,reader,namespaceBookmarks);links=new(file,reader,navigation);
         }
         private void Charge(long units){work+=units;if(work>128*1024*1024)throw new InvalidDataException("PDF work limit exceeded.");}
         internal byte[] Build(int? selected)
@@ -194,9 +201,16 @@ public static class PdfExporter
                     if(reader.GetPageArea(number,docIndex).ApplicationBox is{}application)output.AppendLine($"{N(application.X)} {N(application.Y)} {N(application.Width)} {N(application.Height)} re W n");
                     var host=reader.GetPage(number,docIndex);if(host.Templates.Count>=4096)throw new InvalidDataException("PDF template reference limit exceeded.");
                     foreach(var path in host.Templates.Select(t=>reader.GetTemplatePath(t.Id,docIndex)).Append(reader.GetPagePath(number,docIndex)).Distinct())PreflightPage(path);
-                    foreach(var source in reader.GetRenderableSequence(number,docIndex))foreach(var graphic in source.Layer.Objects)
+                    if(enableAdvancedGraphics)
                     {
-                        if(++objectCount>100000)throw new InvalidDataException("PDF object-instance limit exceeded.");Charge(1);Draw(output,textLayer,source,graphic);if((long)output.Length+textLayer.Length>16*1024*1024)throw new InvalidDataException("PDF page content limit exceeded.");
+                        PdfAdvancedGraphics.ExportPageAdvancedShadings(file,reader,docIndex,number,output,shadings);
+                    }
+                    else
+                    {
+                        foreach(var source in reader.GetRenderableSequence(number,docIndex))foreach(var graphic in source.Layer.Objects)
+                        {
+                            if(++objectCount>100000)throw new InvalidDataException("PDF object-instance limit exceeded.");Charge(1);Draw(output,textLayer,source,graphic);if((long)output.Length+textLayer.Length>16*1024*1024)throw new InvalidDataException("PDF page content limit exceeded.");
+                        }
                     }
                     foreach(var stamp in docStamps)
                     {
@@ -207,6 +221,7 @@ public static class PdfExporter
                         output.AppendLine($"{N(stamp.Boundary.Width)} 0 0 {N(stamp.Boundary.Height)} {N(stamp.Boundary.X)} {N(stamp.Boundary.Y)} cm 1 0 0 -1 0 1 cm /{imgName} Do Q");
                     }
                     output.Append(textLayer).AppendLine("Q");if(output.Length>16*1024*1024)throw new InvalidDataException("PDF page content limit exceeded.");Charge(output.Length);pages.Add((file.Reserve(),file.Stream("",output.ToString()),box,selectedArea));navigation.Page(docIndex,document.Pages[number-1].Id,pages[^1].Page,box,repeated);links.Page(pages[^1].Page,docIndex,number,box);
+                    if(exportInteractiveAnnotations)interactiveAnnotsByPage[pages[^1].Page]=PdfAdvancedGraphics.BuildInteractiveAnnotations(file,reader,docIndex,number,box);
                 }
             }
             if(pages.Count==0)throw new InvalidDataException("PDF export requires at least one page.");fonts.Finish();FinishEmbeddedTtfFonts();
@@ -215,7 +230,12 @@ public static class PdfExporter
             if(shadings.Count!=0)resources+=" /Shading << "+string.Join(' ',shadings.Values.Select(v=>$"/{v.Name} {v.Id} 0 R"))+" >>";
             if(patterns.Count!=0)resources+=" /Pattern << "+string.Join(' ',patterns.Values.Select(v=>$"/{v.Name} {v.Id} 0 R"))+" >>";
             var linkAnnotations=links.Finish();
-            foreach(var page in pages)file.Set(page.Page,$"<< /Type /Page /Parent {pageTree} 0 R /MediaBox [0 0 {N(page.Box.Width*PointsPerMm)} {N(page.Box.Height*PointsPerMm)}] {Hint("ArtBox",page.Area.ContentBox,page.Box)} {Hint("BleedBox",page.Area.BleedBox,page.Box)} /OfdPageArea {PdfFile.Unicode(AreaSnapshot(page.Area))} /Resources << {resources} >> /Contents {page.Content} 0 R{linkAnnotations.GetValueOrDefault(page.Page,"")} >>");
+            foreach(var page in pages)
+            {
+                var annotEntry=linkAnnotations.GetValueOrDefault(page.Page,"");
+                if(interactiveAnnotsByPage.TryGetValue(page.Page,out var extras))annotEntry=PdfAdvancedGraphics.MergeAnnotEntry(annotEntry,extras);
+                file.Set(page.Page,$"<< /Type /Page /Parent {pageTree} 0 R /MediaBox [0 0 {N(page.Box.Width*PointsPerMm)} {N(page.Box.Height*PointsPerMm)}] {Hint("ArtBox",page.Area.ContentBox,page.Box)} {Hint("BleedBox",page.Area.BleedBox,page.Box)} /OfdPageArea {PdfFile.Unicode(AreaSnapshot(page.Area))} /Resources << {resources} >> /Contents {page.Content} 0 R{annotEntry} >>");
+            }
             var viewSyntax=selectedView==null?"":PdfViewPreferences.Catalog(selectedView,pages[0].Page,pages[0].Box,reader.Root.Documents[indices[0]].Info.Title!=null);
             var embeddedNames=attachments.CatalogNameEntries();var nav=navigation.Finish();var entries=embeddedNames+nav.NameEntries;var names=entries.Length==0?"":" /Names <<"+entries+" >>";
             file.Set(pageTree,$"<< /Type /Pages /Count {pages.Count} /Kids [{string.Join(' ',pages.Select(p=>$"{p.Page} 0 R"))}] >>");file.Set(catalog,$"<< /Type /Catalog /Pages {pageTree} 0 R{names}{nav.OutlineEntry}{viewSyntax} >>");return file.Finish(catalog,file.Add("<< "+metadata+" >>"));
@@ -274,12 +294,12 @@ public static class PdfExporter
         {
             var root=reader.ReadXmlPart(reader.GetDocumentPath(doc)).Root!;
             reader.RequireUnrestrictedPermissions(doc,"PDF export");
-            if(root.Element(OfdXml.Namespace+"Annotations")!=null&&!flattenAnnotations)throw new NotSupportedException("PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.");
+            if(root.Element(OfdXml.Namespace+"Annotations")!=null&&!flattenAnnotations&&!exportInteractiveAnnotations)throw new NotSupportedException("PDF annotation export requires explicit flattenAnnotations consent; interactive annotation metadata is not exported.");
             if(root.Element(OfdXml.Namespace+"Attachments")!=null&&!embedAttachments)throw new NotSupportedException("PDF attachments require explicit embedAttachments consent; attachments are never silently discarded.");
             if(root.Elements(OfdXml.Namespace+"Attachments").Skip(1).Any())throw new InvalidDataException("Duplicate PDF attachment pointer.");
             if(root.Element(OfdXml.Namespace+"CustomTags")!=null&&!embedCustomTags)throw new NotSupportedException("PDF custom XML requires explicit EmbedCustomTags consent; no business XML is silently discarded.");
             if(root.Element(OfdXml.Namespace+"Extensions")!=null&&!omitDocumentExtensions)throw new NotSupportedException("PDF export requires explicit OmitDocumentExtensions consent for passive Document Extensions; static PDF cannot carry extension XML.");
-            Check(root,"","CommonData Permissions VPreferences Pages Outlines Bookmarks"+(flattenAnnotations?" Annotations":"")+(embedAttachments?" Attachments":"")+(embedCustomTags?" CustomTags":"")+(omitDocumentExtensions?" Extensions":""));_=reader.GetAnnotationAppearances(doc);navigation.AddDocument(doc);reader.ValidateAllLinks(doc);
+            Check(root,"","CommonData Permissions VPreferences Pages Outlines Bookmarks"+((flattenAnnotations||exportInteractiveAnnotations)?" Annotations":"")+(embedAttachments?" Attachments":"")+(embedCustomTags?" CustomTags":"")+(omitDocumentExtensions?" Extensions":""));if(!exportInteractiveAnnotations)_=reader.GetAnnotationAppearances(doc);navigation.AddDocument(doc);reader.ValidateAllLinks(doc);
             if(embedAttachments)attachments.AddDocument(doc);
             if(embedCustomTags)attachments.AddCustomTags(doc);
             var common=root.Element(OfdXml.Namespace+"CommonData")??throw new InvalidDataException("Missing CommonData.");
@@ -308,7 +328,7 @@ public static class PdfExporter
             var root=reader.ReadXmlPart(path).Root!;Check(root,"","Area Template PageRes Content");if(root.Element(OfdXml.Namespace+"Area")is{}area)PageArea(area);
             var content=root.Element(OfdXml.Namespace+"Content");if(content==null)return;Check(content,"","Layer");
             foreach(var layer in content.Elements())Check(layer,"ID Type DrawParam","PageBlock TextObject PathObject ImageObject CompositeObject");
-            foreach(var block in content.Descendants(OfdXml.Namespace+"PageBlock"))Check(block,"ID","PageBlock TextObject PathObject ImageObject CompositeObject");
+            foreach(var block in content.Descendants(OfdXml.Namespace+"PageBlock"))Check(block,enableAdvancedGraphics?"ID Alpha":"ID","PageBlock TextObject PathObject ImageObject CompositeObject");
         }
         private void Draw(StringBuilder output,StringBuilder textLayer,SceneLayer source,GraphicObject graphic)
         {
