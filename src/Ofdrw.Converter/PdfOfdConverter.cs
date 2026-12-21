@@ -15,6 +15,8 @@ public sealed record PdfOfdLimits(int MaxPages=256,int MaxRunsPerPage=10000,int 
 public sealed record PdfOfdConversionOptions(bool IncludeGraphics=false,bool IncludeImages=false,PdfOfdLimits? Limits=null)
 {
     public bool AllowClipOperators { get; init; }
+    public bool OmitUnusedFont { get; init; }
+    public bool AutoSubsetFont { get; init; }
     public PdfInputLimits? InputLimits { get; init; }
 }
 
@@ -42,7 +44,8 @@ public static class PdfOfdConverter
         if(info.PageCount!=pageDicts.Count)throw new InvalidDataException("PDF page dictionary count differs from inspected pages.");
         if(info.PageCount>limits.MaxPages)throw new InvalidDataException("PDF conversion page limit exceeded.");
         var font=SfntFont.Load(fontBytes);var docId=System.Convert.ToHexString(SHA256.HashData(pdf))[..32];var builder=new FixedDocumentBuilder(new(docId,Title:"PDF conversion",Creator:"OFDRW.NET PDF conversion"),new(0,0,100,100));
-        var fontId=builder.AddEmbeddedFont("caller",fontBytes);
+        if(options.AutoSubsetFont)builder.AutoSubsetEmbeddedFonts=true;
+        OfdId? fontId=options.OmitUnusedFont?null:builder.AddEmbeddedFont("caller",fontBytes);
         var registeredImages=new Dictionary<string,OfdId>(StringComparer.Ordinal);
         var pages=new List<PdfOfdPageInfo>();var totalRuns=0;var totalChars=0;
         var allowOps=options.IncludeGraphics||options.IncludeImages;
@@ -99,7 +102,8 @@ public static class PdfOfdConverter
                 var xMm=run.X*PointsToMm;var yMm=(pageInfo.Height-run.Y)*PointsToMm;
                 if(xMm<0||yMm<0||xMm>widthMm||yMm>heightMm)throw new InvalidDataException("PDF text position is outside the page.");
                 var width=Math.Max(sizeMm*0.5,run.Text.Length*sizeMm*0.6);var boundary=new Box(xMm,yMm-sizeMm,Math.Min(width,widthMm-xMm),sizeMm*1.4);
-                page.AddText(run.Text,boundary,fontId,sizeMm,y:sizeMm);
+                fontId??=builder.AddEmbeddedFont("caller",fontBytes);
+                page.AddText(run.Text,boundary,fontId.Value,sizeMm,y:sizeMm);
             }
             totalRuns+=runs.Count;totalChars+=chars;
             pages.Add(new(index+1,widthMm,heightMm,runs.Count,gfx.Paths.Count,gfx.Images.Count));

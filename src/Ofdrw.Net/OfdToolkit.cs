@@ -376,11 +376,14 @@ public static class OfdToolkit
         var result = PdfOfdConverter.Convert(pdfBytes, embeddedFontBytes, new PdfOfdConversionOptions(includeGraphics, includeImages)
         {
             AllowClipOperators = true,
+            OmitUnusedFont = true,
+            AutoSubsetFont = true,
             InputLimits = new PdfInputLimits
             {
                 AllowXRefStreams = true,
                 AllowCropBoxAndRotate = true,
                 AllowStandardEncryption = true,
+                AllowOffsetStartXRef = true,
                 Password = password
             }
         });

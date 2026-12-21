@@ -1061,6 +1061,7 @@ internal static class PdfGraphicsExtractor
                     throw new NotSupportedException($"PDF DCTDecode Image XObject /{name} with SMask is unsupported.");
                 if (preDecoded.Length < 2 || preDecoded[0] != 0xFF || preDecoded[1] != 0xD8)
                     throw new InvalidDataException($"PDF DCTDecode Image XObject /{name} lacks JPEG header.");
+                preDecoded = TrimTrailingJpegZeroPadding(preDecoded);
                 totalPixels += (long)w * h;
                 asset = new CachedImageAsset(w, h, null, null, preDecoded);
             }
@@ -1183,5 +1184,14 @@ internal static class PdfGraphicsExtractor
         box.Validate();
         var clips = BuildClipSet(state.Clips, box);
         return new ExtractedPdfImage(cacheKey, asset.Width, asset.Height, asset.Rgb, asset.Rgba, asset.Jpg, box, AlphaByte(state.FillAlpha), clips);
+    }
+
+    private static byte[] TrimTrailingJpegZeroPadding(byte[] bytes)
+    {
+        var end = bytes.Length;
+        while (end > 2 && bytes[end - 1] == 0x00) end--;
+        if (end < bytes.Length && end >= 4 && bytes[end - 2] == 0xFF && bytes[end - 1] == 0xD9)
+            return bytes[..end];
+        return bytes;
     }
 }

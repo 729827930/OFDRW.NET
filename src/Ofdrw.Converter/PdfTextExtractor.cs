@@ -23,7 +23,7 @@ public static class PdfTextExtractor
         return new(result.Length,true,Array.AsReadOnly(result));
     }
 
-    private sealed record FontInfo(string Type, IReadOnlyDictionary<int,string>? ToUnicode, int CodeSize, char[]? EncodingTable);
+    private sealed record FontInfo(string Type, IReadOnlyDictionary<int,string>? ToUnicode, int CodeSize, char[]? EncodingTable, Encoding? PredefinedEncoding = null);
 
     private static string ReadOperator(byte[] content,ref int at)
     {
@@ -203,9 +203,27 @@ public static class PdfTextExtractor
             if(reader.Resolve(cmapObj) is not PdfStream cmapStream)throw new InvalidDataException("PDF ToUnicode is not a stream.");
             toUnicode=ParseCMap(reader.DecodeStream(cmapStream));
         }
-        if(type=="Type0"&&toUnicode is null)throw new NotSupportedException("Type0 PDF fonts require a ToUnicode CMap for text extraction.");
+        Encoding? predefinedEncoding=null;
+        if(type=="Type0"&&toUnicode is null)
+        {
+            if(font.TryGetValue("Encoding",out var encObj)&&reader.Resolve(encObj) is PdfName encName)
+            {
+                predefinedEncoding=encName.Value switch
+                {
+                    "GBK-EUC-H" or "GBK-EUC-V" or "GB-EUC-H" or "GB-EUC-V" or "GBpc-EUC-H" or "GBpc-EUC-V"
+                        =>CodePagesEncodingProvider.Instance.GetEncoding(936),
+                    "GBK2K-H" or "GBK2K-V"
+                        =>CodePagesEncodingProvider.Instance.GetEncoding(54936)??CodePagesEncodingProvider.Instance.GetEncoding(936),
+                    "UniGB-UCS2-H" or "UniGB-UCS2-V" or "UniGB-UTF16-H" or "UniGB-UTF16-V"
+                        =>Encoding.BigEndianUnicode,
+                    _=>null
+                };
+            }
+            if(predefinedEncoding is null)
+                throw new NotSupportedException("Type0 PDF fonts require a ToUnicode CMap for text extraction.");
+        }
         var encodingTable=type=="Type0"?null:PdfFontEncoding.ResolveEncoding(reader,font);
-        return new(type,toUnicode,codeSize,encodingTable);
+        return new(type,toUnicode,codeSize,encodingTable,predefinedEncoding);
     }
 
     internal static void SkipInlineImage(byte[] content,ref int at)
@@ -242,6 +260,7 @@ public static class PdfTextExtractor
 
     private static string Map(PdfReader reader,FontInfo font,byte[] bytes)
     {
+        if(font.PredefinedEncoding is not null)return font.PredefinedEncoding.GetString(bytes);
         var builder=new StringBuilder();
         for(var at=0;at<bytes.Length;)
         {

@@ -10,6 +10,7 @@ public sealed record PdfInputLimits(int MaxBytes=64*1024*1024,int MaxPages=4096,
     public bool AllowXRefStreams { get; init; }
     public bool AllowCropBoxAndRotate { get; init; }
     public bool AllowStandardEncryption { get; init; }
+    public bool AllowOffsetStartXRef { get; init; }
     public string? Password { get; init; }
 }
 
@@ -81,6 +82,7 @@ internal sealed class PdfReader
     private PdfStandardDecryptor? decryptor;
     private int? encryptObjNum;
     private int objects;
+    private bool xrefRebuilt;
     internal bool IsEncrypted=>decryptor is not null;
     internal PdfDict Trailer{get;}
 
@@ -135,13 +137,38 @@ internal sealed class PdfReader
         var start=(int)xrefOffset;var p=new Cursor(data,start);p.SkipWhite();
         if(!p.TryLiteral("xref"))
         {
-            if(!limits.AllowXRefStreams)throw new NotSupportedException("PDF xref streams/cross-reference streams are unsupported.");
-            Trailer=ReadXRefStreamAt(start);
+            if(limits.AllowOffsetStartXRef&&TryFindNearbyXref(data,start,out var foundXref))
+            {
+                p=new Cursor(data,foundXref+4);
+                Trailer=ReadXrefAndTrailer(p);
+            }
+            else
+            {
+                if(!limits.AllowXRefStreams)throw new NotSupportedException("PDF xref streams/cross-reference streams are unsupported.");
+                Trailer=ReadXRefStreamAt(start);
+            }
         }
         else
         {
             Trailer=ReadXrefAndTrailer(p);
         }
+    }
+
+    private static bool TryFindNearbyXref(byte[] data,int start,out int offset)
+    {
+        var lo=Math.Max(0,start-64);
+        var hi=Math.Min(data.Length-4,start+64);
+        for(var i=lo;i<=hi;i++)
+        {
+            if(data[i]==(byte)'x'&&data[i+1]==(byte)'r'&&data[i+2]==(byte)'e'&&data[i+3]==(byte)'f')
+            {
+                var beforeOk=i==0||data[i-1]is (byte)' ' or (byte)'\t' or (byte)'\r' or (byte)'\n' or (byte)'\f' or 0;
+                var afterOk=i+4<data.Length&&data[i+4]is (byte)' ' or (byte)'\t' or (byte)'\r' or (byte)'\n' or (byte)'\f' or 0;
+                if(beforeOk&&afterOk){offset=i;return true;}
+            }
+        }
+        offset=-1;
+        return false;
     }
 
     private PdfDict ReadXRefStreamAt(int start)
@@ -283,6 +310,60 @@ internal sealed class PdfReader
         return ParseDictAt(p);
     }
 
+    private void RebuildXrefByScan()
+    {
+        xrefRebuilt=true;
+        xref.Clear();
+        var i=0;
+        while(i<data.Length)
+        {
+            var atLineStart=i==0||data[i-1] is (byte)'\n' or (byte)'\r';
+            if(atLineStart)
+            {
+                var pos=i;
+                while(pos<data.Length&&data[pos] is (byte)' ' or (byte)'\t')pos++;
+                var numStart=pos;
+                while(pos<data.Length&&data[pos]>=(byte)'0'&&data[pos]<=(byte)'9')pos++;
+                if(pos>numStart&&pos-numStart<=9&&pos<data.Length&&data[pos] is (byte)' ' or (byte)'\t')
+                {
+                    var objNumStr=Encoding.ASCII.GetString(data,numStart,pos-numStart);
+                    while(pos<data.Length&&data[pos] is (byte)' ' or (byte)'\t')pos++;
+                    var genStart=pos;
+                    while(pos<data.Length&&data[pos]>=(byte)'0'&&data[pos]<=(byte)'9')pos++;
+                    if(pos>genStart&&pos-genStart<=5&&pos<data.Length&&data[pos] is (byte)' ' or (byte)'\t')
+                    {
+                        var genStr=Encoding.ASCII.GetString(data,genStart,pos-genStart);
+                        while(pos<data.Length&&data[pos] is (byte)' ' or (byte)'\t')pos++;
+                        if(pos+3<=data.Length&&data[pos]==(byte)'o'&&data[pos+1]==(byte)'b'&&data[pos+2]==(byte)'j'
+                            &&(pos+3==data.Length||data[pos+3] is (byte)' ' or (byte)'\t' or (byte)'\r' or (byte)'\n' or (byte)'<' or (byte)'[' or (byte)'(' or (byte)'/' or (byte)'%'))
+                        {
+                            if(int.TryParse(objNumStr,NumberStyles.None,CultureInfo.InvariantCulture,out var objNum)
+                                &&int.TryParse(genStr,NumberStyles.None,CultureInfo.InvariantCulture,out var genNum))
+                            {
+                                if(xref.Count>=limits.MaxObjects)throw new InvalidDataException("PDF object limit exceeded during xref rebuild.");
+                                xref[objNum]=(numStart,genNum);
+                                i=pos+3;
+                                continue;
+                            }
+                        }
+                    }
+                }
+            }
+            // Skip stream..endstream payloads so binary bytes cannot masquerade as object headers.
+            if(i+6<=data.Length&&data[i]==(byte)'s'&&data[i+1]==(byte)'t'&&data[i+2]==(byte)'r'&&data[i+3]==(byte)'e'&&data[i+4]==(byte)'a'&&data[i+5]==(byte)'m'
+                &&(i==0||data[i-1] is (byte)'\n' or (byte)'\r' or (byte)'>' or (byte)' ' or (byte)'\t')
+                &&i+6<data.Length&&data[i+6] is (byte)'\n' or (byte)'\r')
+            {
+                var p=i+6;
+                if(data[p]==(byte)'\r'&&p+1<data.Length&&data[p+1]==(byte)'\n')p+=2;else p++;
+                ReadOnlySpan<byte> endMarker="endstream"u8;
+                var idx=data.AsSpan(p).IndexOf(endMarker);
+                if(idx>=0){i=p+idx+endMarker.Length;continue;}
+            }
+            i++;
+        }
+    }
+
     internal IPdfObject Resolve(IPdfObject value)
     {
         for(var depth=0;depth<32;depth++)
@@ -301,11 +382,40 @@ internal sealed class PdfReader
                     value=inner;
                     continue;
                 }
+                if(limits.AllowOffsetStartXRef&&!xrefRebuilt)
+                {
+                    RebuildXrefByScan();
+                    if(xref.TryGetValue(reference.Number,out entry)) goto read_entry;
+                }
                 throw new InvalidDataException("PDF indirect object is missing from xref.");
             }
-            if(entry.Generation!=reference.Generation)throw new InvalidDataException("PDF indirect object generation differs from xref.");
+            read_entry:
+            if(entry.Generation!=reference.Generation)
+            {
+                if(limits.AllowOffsetStartXRef&&!xrefRebuilt)
+                {
+                    RebuildXrefByScan();
+                    if(xref.TryGetValue(reference.Number,out entry)&&entry.Generation==reference.Generation) goto read_entry;
+                }
+                throw new InvalidDataException("PDF indirect object generation differs from xref.");
+            }
             if(++objects>limits.MaxObjects)throw new InvalidDataException("PDF object limit exceeded.");
-            var p=new Cursor(data,(int)entry.Offset);p.SkipWhite();var number=p.ReadInteger();var generation=p.ReadInteger();if(number!=reference.Number||generation!=reference.Generation)throw new InvalidDataException("PDF indirect object header does not match xref.");p.SkipWhite();if(!p.TryLiteral("obj"))throw new InvalidDataException("PDF indirect object marker is missing.");
+            Cursor p;
+            int number = 0, generation = 0;
+            try
+            {
+                p=new Cursor(data,(int)entry.Offset);p.SkipWhite();number=p.ReadInteger();generation=p.ReadInteger();
+                if(number!=reference.Number||generation!=reference.Generation)throw new InvalidDataException("PDF indirect object header does not match xref.");
+                p.SkipWhite();if(!p.TryLiteral("obj"))throw new InvalidDataException("PDF indirect object marker is missing.");
+            }
+            catch(InvalidDataException) when (limits.AllowOffsetStartXRef&&!xrefRebuilt)
+            {
+                RebuildXrefByScan();
+                if(!xref.TryGetValue(reference.Number,out entry))throw new InvalidDataException("PDF indirect object is missing after xref rebuild.");
+                p=new Cursor(data,(int)entry.Offset);p.SkipWhite();number=p.ReadInteger();generation=p.ReadInteger();
+                if(number!=reference.Number||generation!=reference.Generation)throw new InvalidDataException("PDF indirect object header does not match rebuilt xref.");
+                p.SkipWhite();if(!p.TryLiteral("obj"))throw new InvalidDataException("PDF indirect object marker is missing.");
+            }
             var parsed=ParseObjectAt(p);
             if(parsed is PdfDict streamDict&&TryStream(p,streamDict,out var stream))parsed=stream;
             if(decryptor is not null&&number!=encryptObjNum)parsed=DecryptObjectStrings(parsed,number,generation);

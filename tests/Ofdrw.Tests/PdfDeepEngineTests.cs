@@ -17,7 +17,9 @@ internal static class PdfDeepEngineTests
         ("PDF ExtGState opacity, line cap/join/dash, CMYK, and color spaces render and refuse unsupported BM/SMask", PdfExtGStateOpacityLineStylesAndCmyk),
         ("PDF Indexed 4-bit, DeviceCMYK, ImageMask stencil, and inline BI..ID..EI images render accurately", PdfIndexedCmykImageMaskAndInlineImages),
         ("PDF WinAnsi (CP1252), MacRoman, and /Differences encodings extract expected characters", PdfEncodingsWinAnsiMacRomanDifferences),
-        ("PDF Standard Security Handler decrypts RC4-128 (V2/R3) and AES-128-CBC (V4/R4) and rejects wrong/disabled passwords", PdfStandardEncryptionV2AndV4)
+        ("PDF Standard Security Handler decrypts RC4-128 (V2/R3) and AES-128-CBC (V4/R4) and rejects wrong/disabled passwords", PdfStandardEncryptionV2AndV4),
+        ("PDF off-by-one startxref and OmitUnusedFont work under opt-in while strict mode rejects shifted startxref", OffsetStartXRefAndOmitUnusedFont),
+        ("PDF Type0 /GBK-EUC-H decodes mixed ASCII+GBK Chinese text while Identity-H without ToUnicode refuses", Type0GbkEncodingTest)
     ];
 
     static void Yes(bool ok, string msg) { if (!ok) throw new Exception(msg); }
@@ -434,5 +436,88 @@ internal static class PdfDeepEngineTests
         Yes(OfdToolkit.ReadText(aesOfd).Contains("AV", StringComparison.Ordinal), "AES-128-CBC user password failed.");
         var aesOwnerOfd = OfdToolkit.FromPdfToBytes(aesPdf, Font(), password: "OwnerPw2");
         Yes(OfdToolkit.ReadText(aesOwnerOfd).Contains("AV", StringComparison.Ordinal), "AES-128-CBC owner password failed.");
+    }
+
+    static void OffsetStartXRefAndOmitUnusedFont()
+    {
+        var pdf = BuildPdf("", []);
+        var txt = Encoding.Latin1.GetString(pdf);
+        var sxIdx = txt.LastIndexOf("startxref\n", StringComparison.Ordinal);
+        var numStart = sxIdx + "startxref\n".Length;
+        var numEnd = txt.IndexOf('\n', numStart);
+        var origOff = int.Parse(txt[numStart..numEnd]);
+        var shiftedPdf = Encoding.Latin1.GetBytes(txt[..numStart] + (origOff + 1) + txt[numEnd..]);
+
+        Refuse<NotSupportedException>(() => PdfInput.Inspect(shiftedPdf));
+        var info = PdfInput.Inspect(shiftedPdf, new PdfInputLimits { AllowOffsetStartXRef = true });
+        Eq(1, info.PageCount);
+
+        var compactOfd = OfdToolkit.FromPdfToBytes(shiftedPdf, Font(), includeGraphics: true, includeImages: true);
+        using var r = OfdReader.Open(new MemoryStream(compactOfd, writable: false));
+        Yes(!r.Parts.Any(p => p.EndsWith(".ttf", StringComparison.OrdinalIgnoreCase)),
+            "Expected OmitUnusedFont to skip embedding unused font on zero-text PDF.");
+
+        // Also test scrambled xref entries (swapping object 1 and object 2 offsets)
+        var xrefStart = txt.IndexOf("xref\n", StringComparison.Ordinal);
+        var trailerStart = txt.IndexOf("trailer\n", xrefStart, StringComparison.Ordinal);
+        var xrefLines = txt[xrefStart..trailerStart].Split('\n');
+        // Lines: [0]="xref", [1]="0 6", [2]="0000000000 ...", [3]=obj1, [4]=obj2, ...
+        if (xrefLines.Length > 4)
+        {
+            (xrefLines[3], xrefLines[4]) = (xrefLines[4], xrefLines[3]);
+            var scrambled = Encoding.Latin1.GetBytes(txt[..xrefStart] + string.Join('\n', xrefLines) + txt[trailerStart..]);
+            Refuse<InvalidDataException>(() => PdfInput.Inspect(scrambled));
+            var rebuiltInfo = PdfInput.Inspect(scrambled, new PdfInputLimits { AllowOffsetStartXRef = true });
+            Eq(1, rebuiltInfo.PageCount);
+        }
+
+        // Also test DCTDecode JPEG padded with trailing 0x00 bytes after FF D9
+        var rawJpeg = Ofdrw.Imaging.JpegEncoder.EncodeRgb(2, 2, [255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 0], 90);
+        byte[] paddedJpeg = [.. rawJpeg, 0, 0, 0, 0, 0, 0, 0, 0];
+        var jpgPdf = BuildPdf(
+            "",
+            Encoding.ASCII.GetBytes("q 40 0 0 40 10 10 cm /Im0 Do Q\n"),
+            pageResExtra: "/XObject << /Im0 6 0 R >>",
+            extraStreams: [("/Type /XObject /Subtype /Image /Width 2 /Height 2 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode", paddedJpeg)]);
+        var jpgOfd = OfdToolkit.FromPdfToBytes(jpgPdf, Font(), includeGraphics: true, includeImages: true);
+        var rendered = OfdToolkit.ToPngPages(jpgOfd, new OfdImageOptions(Dpi: 72));
+        Eq(1, rendered.Count);
+        Yes(rendered[0].Bytes.Length > 0, "Expected padded JPEG PDF to render to PNG cleanly.");
+    }
+
+    static void Type0GbkEncodingTest()
+    {
+        var gbk = CodePagesEncodingProvider.Instance.GetEncoding(936)!;
+        var gbkText = gbk.GetBytes("AV15");
+        var content = new List<byte>();
+        content.AddRange(Encoding.ASCII.GetBytes("BT /F1 12 Tf 10 80 Td ("));
+        content.AddRange(gbkText);
+        content.AddRange(Encoding.ASCII.GetBytes(") Tj ET\n"));
+
+        var gbkPdf = BuildPdf(
+            "",
+            content.ToArray(),
+            fontDict: "<< /Type /Font /Subtype /Type0 /BaseFont /SimSun /Encoding /GBK-EUC-H >>");
+        var extracted = string.Concat(PdfTextExtractor.Extract(gbkPdf).Pages[0].Blocks);
+        Eq("AV15", extracted);
+
+        // Also verify multi-byte Chinese GBK bytes decode accurately via PdfTextExtractor
+        var cnBytes = gbk.GetBytes("中文");
+        var cnContent = new List<byte>();
+        cnContent.AddRange(Encoding.ASCII.GetBytes("BT /F1 12 Tf 10 80 Td <"));
+        cnContent.AddRange(Encoding.ASCII.GetBytes(Convert.ToHexString(cnBytes)));
+        cnContent.AddRange(Encoding.ASCII.GetBytes("> Tj ET\n"));
+        var cnPdf = BuildPdf(
+            "",
+            cnContent.ToArray(),
+            fontDict: "<< /Type /Font /Subtype /Type0 /BaseFont /SimSun /Encoding /GBK-EUC-H >>");
+        Eq("中文", string.Concat(PdfTextExtractor.Extract(cnPdf).Pages[0].Blocks));
+
+        // Identity-H without ToUnicode must still refuse
+        var idPdf = BuildPdf(
+            "",
+            Encoding.ASCII.GetBytes("BT /F1 12 Tf 10 80 Td <0001> Tj ET\n"),
+            fontDict: "<< /Type /Font /Subtype /Type0 /BaseFont /SimSun /Encoding /Identity-H >>");
+        Refuse<NotSupportedException>(() => PdfTextExtractor.Extract(idPdf));
     }
 }
