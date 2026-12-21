@@ -1,9 +1,0 @@
-# Final40 frozen publication: actual historical replay
-
-**46/46 final PDF exports and9/9Native buffers/PNGs are byte-exact** to the appropriate prior references. Final `publish-verified/published/Ofdrw.Cli` ran each command from a fresh directory with emptyPATH and explicit DOTNET_ROOT. The42older pairs use the independently audited39actual outputs;4radial39pairs use b9b206cf manifested PDFs. All260historical tracked sample files kept their pre-run SHA values.
-
-The46-row `impact-table.md`, `audit.json`, per-pair inspections and `native-precision.json` provide exact impact and commands. Every pypdf category agrees: pages/boxes, text/baselines, content/coordinates and graphics states, image/font data, attachment payloads and navigation. The9Native pages are the unchanged36precision source4+edited5, verified against their immutable sample manifest. Merged/explicit Native variants and all historical commands are outside this batch.
-
-The initial40publication also completed its own46+9batch in `../history-audit`. Initial/final differ only in CLI.dll/.pdb, with all10owned library DLLs identical. The final batch was actually executed separately; equality was not inferred. Provenance retains both publication hash sets, including the CLI inspection-reservation correction. No build or suite was run here.
-
-This is historical byte/structure regression evidence, not new multi-stop pixel acceptance or all-history-across-versions byte equality. Existing precision updates relative to older frozen datasets remain. All old failed visual gates and thresholds stay unchanged. No PDF raster backend/Java renderer, product/Git mutation or upload was performed by these audit commands. Portable recovery can omit duplicate generated PDF/PNG payloads while retaining their hashes/receipts and the already-preserved reference samples.

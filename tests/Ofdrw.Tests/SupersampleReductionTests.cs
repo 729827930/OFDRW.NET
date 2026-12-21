@@ -12,7 +12,7 @@ internal static class SupersampleReductionTests
         ("Native RGB reduction matches integer opacity reference across sample permutations and quarter turns",Permutations),
         ("Native compensated reduction retains explicit density duplication merge and original source bytes",Pipeline)
     ];
-    static string Source=>Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples/documents/canvas-rotation/canvas-rotation.ofd"));
+    static string Source=>Path.Combine(AppContext.BaseDirectory,"Fixtures/Samples/canvas-rotation.ofd");
     static void Eq<T>(T x,T y){if(!Equals(x,y))throw new Exception($"Expected {x}, actual {y}");}
     static OfdReader Open(Ofdrw.Packaging.OfdPackageBuilder p){using var s=new MemoryStream();p.Write(s);s.Position=0;return OfdReader.Open(s);}
     static void Save(string name,object value){Directory.CreateDirectory(ThirdTests.AssetDirectory);File.WriteAllText(Path.Combine(ThirdTests.AssetDirectory,name),JsonSerializer.Serialize(value,new JsonSerializerOptions{WriteIndented=true})+"\n");}

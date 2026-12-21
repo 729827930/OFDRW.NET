@@ -1,8 +1,0 @@
-Unhandled exception. System.Xml.XmlException: '.', hexadecimal value 0x00, is an invalid character.
-   at System.Xml.XmlConvert.VerifyCharData(String data, ExceptionType invCharExceptionType, ExceptionType invSurrogateExceptionType)
-   at System.Xml.XmlConvert.VerifyXmlChars(String content)
-   at Ofdrw.Core.RectangleAnnotation.Validate() in /workspace/OFDRW.NET/src/Ofdrw.Core/Annotations.cs:line 16
-   at Ofdrw.Tool.OfdAnnotationEditor.AddRectangle(Int32 pageNumber, RectangleAnnotation rectangle) in /workspace/OFDRW.NET/src/Ofdrw.Tool/OfdAnnotationEditor.cs:line 66
-   at Program.<>c__DisplayClass0_0.<<Main>$>b__9() in /workspace/OFDRW.NET/artifacts/local-increment-18/independent/final-harness/Program.cs:line 21
-   at Program.<>c__DisplayClass0_0.<<Main>$>g__Refuse|3[T](String label, Action f) in /workspace/OFDRW.NET/artifacts/local-increment-18/independent/final-harness/Program.cs:line 12
-   at Program.<Main>$(String[] args) in /workspace/OFDRW.NET/artifacts/local-increment-18/independent/final-harness/Program.cs:line 21

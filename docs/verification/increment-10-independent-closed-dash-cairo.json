@@ -1,6 +1,0 @@
-{
-  "iou": 0.9976507439310884,
-  "outside_one_pixel": 0,
-  "mae": 0.0015666666666666667,
-  "reference": "Same unmodified product PDF rendered by audited Poppler pdftocairo backend"
-}

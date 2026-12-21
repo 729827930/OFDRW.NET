@@ -1,1 +1,0 @@
-Self-authored XML/OFD, vectors, CSV, PNG pixels, PDF and instructions: repository MIT. No fonts, images, personal/business data or external content in this five-XML minimal document. The sample reproduces two original world placements and their quarter turn; its geometry/expected pixels are frozen independently of the43 output.

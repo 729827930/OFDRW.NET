@@ -1,7 +1,0 @@
-{
-  "passed": true,
-  "candidateFileCount": 2273,
-  "findings": [],
-  "scope": "Independent project candidate paths and selected literal/type patterns only, not exhaustive assurance",
-  "noNewRuntimeDependency": true
-}

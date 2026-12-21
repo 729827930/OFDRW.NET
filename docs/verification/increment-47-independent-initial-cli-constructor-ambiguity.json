@@ -1,9 +1,0 @@
-{
-  "expectedValidRequestRejected": true,
-  "exit": 1,
-  "stdout": "",
-  "stderr": "Unsupported: Deserialization of types without a parameterless constructor, a singular parameterized constructor, or a parameterized constructor annotated with 'JsonConstructorAttribute' is not supported. Type 'Ofdrw.Layout.TableTextStyle'. Path: $.style | LineNumber: 0 | BytePositionInLine: 207.\n",
-  "sourceRequest": "final/geometry.json",
-  "outputAbsent": true,
-  "originalPublishedLayoutSHA256": "a557094b535d468ee52f482d904dd62cd3cd10149ba65d8ef03bb46ea475919b"
-}

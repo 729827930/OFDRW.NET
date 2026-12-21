@@ -1,1 +1,0 @@
-Owned sample XML, text, vectors, PNG pixels, plans and generator: repository MIT. No personal information. Embedded font: owned subset OfdrwLayoutCJK-Regular.otf derived from Noto Sans CJK SC, SIL OFL1.1; exact provenance/copyright/OFL are tracked at tests/Ofdrw.Tests/Fixtures/LayoutFont/. The file paths are examples, not external actions. Crop/delete are not redaction.

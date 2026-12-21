@@ -1,9 +1,0 @@
-# Classic BMP bitfield form and controls
-
-Authored RGB555 BI_RGB (mode0), RGB555 BI_BITFIELDS (mode1), RGB565 (mode2), and RGB888 BI_BITFIELDS (mode3); each has top/down versions and nonzero unused bits/padding. mode-*-authored-reference.png contain numeric floor(component*255/max) RGBA8 reference values, separately compared with Pillow12.3.0. No business data or imported third-party pictures.
-
-form.ofd/PDF are a two-page Chinese form with template text, nested Composite, affine image clipping and four raster modes. png-control.ofd uses independent numeric PNGs for those same image slots; Native and Cairo page1/2 controls each match at unchanged zero tolerance. native-page-1.png and cairo-page-1.png are respective outputs, not a claim that the two backends match each other. merged.ofd/PDF exercise duplicate/quarter-turn editing and five-page merge. image-pages.ofd uses all eight distinct original encoded inputs (eight source assets, no output dedup promise). canvas.ofd/json demonstrates an actual clipped affine crop from16bit565, identical to the explicit authored PNG control.
-
-Default16bit555 and listed standard masks only; no arbitrary/alpha mask, profile, compressed BMP or newer-header support. Reserved bits are not alpha. This does not change JPEG, establish general Windows/Java color rounding, or accept historical visual failures. Independent bad-mask and original header-only bad-extent refusal evidence is retained under artifacts/local-increment-190. Prior HTML/browser display restriction, NOT_VERIFIED and other untested boundaries remain. Nothing was pushed or deployed.
-
-Form uses the LayoutFont subset; the crop CLI uses LicensedFonts. Both actual OFL/COPYRIGHT sources are in Licenses/; each font is an owned test subset. See docs/BMP-BITFIELDS.md for format/specification and test scope.

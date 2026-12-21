@@ -1,5 +1,0 @@
-Traceback (most recent call last):
-  File "/workspace/OFDRW.NET/artifacts/local-increment-18/awt-reference/check-canonical.py", line 17, in <module>
-    assert maximum<=1 and outsideCount==0,pixels
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError: {'1': {'interiorMaximumChannelError': 1, 'maximumAllowed': 1, 'changedPixelsOutsideExpectedRectangleNeighborhood': 0, 'scope': 'independent Pillow source-over on actual originalJava source control, world-to-page origin and annotation drawing order; one boundary pixel excluded'}, '2': {'interiorMaximumChannelError': 240, 'maximumAllowed': 1, 'changedPixelsOutsideExpectedRectangleNeighborhood': 24960, 'scope': 'independent Pillow source-over on actual originalJava source control, world-to-page origin and annotation drawing order; one boundary pixel excluded'}}

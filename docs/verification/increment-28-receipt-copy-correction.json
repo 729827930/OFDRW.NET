@@ -1,6 +1,0 @@
-{
-  "initialAction": "Copy final independent receipt before local commit",
-  "initialFailure": "KeyError status: finalized preserveSandbox now has passed, not pending status",
-  "sourceOrReferenceChanged": false,
-  "outcome": "Final receipts copied after verifying all reviewed source/document hashes; original receipt already retained in sample archive. Supplemental documentation commit only; final source bundle/restore must be revalidated before delivery."
-}

@@ -1,7 +1,0 @@
-{
-  "action": "Execute own read-only retained-evidence analyzer",
-  "error": "SyntaxError: expected 'else' after 'if' expression; else3 token on line35",
-  "initialSourceSHA256": "5b0e3f5d2411fb3f4b67dad3e0c7ea76b69176548bfea9c68676a999a4f86870",
-  "productOrRendererExecuted": false,
-  "correction": "Inserted missing whitespace before3"
-}

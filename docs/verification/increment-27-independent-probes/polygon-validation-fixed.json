@@ -1,9 +1,0 @@
-{
-  "passed": true,
-  "exitCode": 1,
-  "stderr": "Object-link destination is not a page of this document.\n",
-  "outputExists": false,
-  "sourceSha256": "fcbbaed59f3189213c8d150740b691edd0899eb58476ebf528fe1725f1236874",
-  "oldInvalidOutputRetained": true,
-  "publishedGraphicsSha256": "a3ae85756cadc91e711964a80582479acee34f92c42893fe192a67e501f7acc4"
-}

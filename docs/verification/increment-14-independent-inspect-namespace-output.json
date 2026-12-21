@@ -1,9 +1,0 @@
-{
-  "exit": 0,
-  "inputPageXMLBytes": 34768,
-  "sharedNamespaceCharacters": 32778,
-  "objects": 64,
-  "stdoutBytes": 2107443,
-  "stderr": "",
-  "scope": "Only64nodes/32KiBURI bounded control; no huge/OOM case executed. New inspect cap4096objects does not bound expanded namespace output."
-}

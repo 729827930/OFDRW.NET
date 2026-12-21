@@ -203,7 +203,6 @@ Linux / macOS 或隔离环境请先参考 [scripts/dev-env.sh](scripts/dev-env.s
 | [docs/VISUAL-STATUS.md](docs/VISUAL-STATUS.md) | 跨后端严格像素比对历史状态 |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | 参与贡献指南 |
 | [SECURITY.md](SECURITY.md) | 安全策略与漏洞反馈 |
-| [HANDOFF.md](HANDOFF.md) | 工程维护交接约定 |
 
 ---
 

@@ -83,6 +83,6 @@ internal static class SvgPatternTests
     }
     static void Legacy()
     {
-        var root=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../"));var folder=Path.Combine(root,"samples/documents/svg-radial-holes");using var r=OfdReader.Open(Path.Combine(folder,"source.ofd"));for(var p=1;p<=2;p++)Same(File.ReadAllBytes(Path.Combine(folder,$"source-{p}.svg")),SvgPageExporter.Build(r,p,new(PixelsPerMillimeter:2)));
+        var folder=Path.Combine(AppContext.BaseDirectory,"Fixtures/Samples/svg-radial-holes");using var r=OfdReader.Open(Path.Combine(folder,"source.ofd"));for(var p=1;p<=2;p++)Same(File.ReadAllBytes(Path.Combine(folder,$"source-{p}.svg")),SvgPageExporter.Build(r,p,new(PixelsPerMillimeter:2)));
     }
 }

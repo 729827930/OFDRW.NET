@@ -1,6 +1,0 @@
-{
-  "productConverterRestoredExactlyToCheckpoint": true,
-  "sha256": "58da87250f808e7367fde23d9a2d270a31c5d751ffcaff32dccfc82c9e7ff8a1",
-  "reason": "Broad isolation leaves Cairo1pixelerror2 against frozen20; annotation-only isolation fixesCairo but worsensSplash18/432pixels with an edge fringe; looseBBoxdoesnotfixSplash. No candidate accepted, no gate/reference/paint coordinates changed.",
-  "acceptedProductFix": false
-}

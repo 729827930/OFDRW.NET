@@ -1,7 +1,0 @@
-{
-  "productFailure": false,
-  "initialExpectedRejectWasWrong": "Page1 hasoneComposite definition with noexternaldependencies, exactlyonelegitimateDependencyVisit; limit1shouldaccept.",
-  "correctedInputSelector": "Page4two-definitionnestedgraph needsvectorvisit plusnestedrefvisit, exceedsMaxDependencyVisits1 beforecloning. Same1budget/source/matrix; onlychoosetheactuallyoversubscribedgraph.",
-  "initialSource": "authored-original/AffineApiProbe-initial-dependency-limit.cs",
-  "initialFailureLog": "affine-api-initial-failure.log"
-}

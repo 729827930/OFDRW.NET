@@ -1,8 +1,0 @@
-{
-  "role": "responder",
-  "ownStaticPrivateKeyHex": "072d00c09cc6c67b1e725d1fb2bafa576ddfe9cec2148f6fce5bd9196bde5e30",
-  "peerStaticPublicKeyHex": "045e7f0079d8f6b89c84b39f54a847c44e5e1769a8820eb0bade757a7e5babc71ad1974413716df4a9e052a262496b3a76ca941d88ed6637f18d5824a2c3a6f245",
-  "ownEphemeralPrivateKeyHex": "514f1b33a57087bad361d57834959d336dc88dde98aaebe24c0bfb4320ddb362",
-  "peerEphemeralPublicKeyHex": "04b02eef479b32d51853b758e206d1270f49f999fd72ae7200021523275a3c0dd239d4e6583bd2aefb33d12a789d3b75057d851830d9198be35d862a7f253777ae",
-  "keyBytes": 16
-}

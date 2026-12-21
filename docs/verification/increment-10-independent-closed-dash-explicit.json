@@ -1,6 +1,0 @@
-{
-  "iou": 0.9992163009404389,
-  "outside_one_pixel": 0,
-  "mae": 0.0018287037037037037,
-  "change": "Reference-only explicit merged on-run M2,4 L2,2 L11,2 L11,11 L2,11 L2,9, no dash, source native unchanged"
-}

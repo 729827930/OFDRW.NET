@@ -18,7 +18,7 @@ internal static class GroupedPathCollectionTests
  ];
  static readonly XNamespace O=OfdXml.Namespace;
  static readonly DateOnly Date=new(2026,11,5);
- static string Fixture=>Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../samples/documents/multi-path-annotations/source.ofd"));
+ static string Fixture=>Path.Combine(AppContext.BaseDirectory,"Fixtures/Samples/multi-path-annotations-source.ofd");
  static void Yes(bool v){if(!v)throw new Exception("Grouped path collection assertion failed");}
  static void Same(byte[]a,byte[]b)=>Yes(a.SequenceEqual(b));
  static void Refuse(Action a){try{a();}catch(Exception e)when(e is InvalidDataException or NotSupportedException or ArgumentException or FormatException){return;}throw new Exception("Expected grouped multi-path refusal");}

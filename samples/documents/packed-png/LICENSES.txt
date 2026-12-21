@@ -1,3 +1,0 @@
-Pixel test patterns and document source: self-generated OFDRW.NET test assets, MIT. No personal data.
-Embedded CJK font: existing OfdrwLayoutCJK-Regular.otf fixture, SIL Open Font License1.1; original Adobe copyright and license remain embedded/in tests/Ofdrw.Tests/Fixtures/LayoutFont/{COPYRIGHT.txt,OFL.txt,provenance.json}. No new font copy is stored here.
-PNG format reference: W3C PNG3 2025. QA tool binaries are not shipped; see docs/verification/increment-62-test-tools.json for installed QA license records.

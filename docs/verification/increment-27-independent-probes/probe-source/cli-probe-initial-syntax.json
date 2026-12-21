@@ -1,6 +1,0 @@
-{
-  "productDefect": false,
-  "stage": "Python parse before any product call",
-  "error": "positional argument follows keyword argument in receipt dict",
-  "fix": "assertions=assertions"
-}

@@ -1,6 +1,0 @@
-{
-  "productDefect": false,
-  "failure": "Expected Zoom 0 from first link after composition, got Fit/null",
-  "reason": "Own fixture has declaration-order Foreground then Background; composition legitimately flattens scene order Background then Foreground. Oracle corrected to select unique XYZ link by destination kind, never changed product/geometry/gate.",
-  "subsequentStaticCorrection": "Alias builder Single\u2192First because new DocBody entries appended within loop."
-}

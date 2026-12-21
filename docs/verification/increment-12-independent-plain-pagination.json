@@ -1,8 +1,0 @@
-{
-  "kind": "plain",
-  "passed": 1200,
-  "mismatch": 0,
-  "cases": 1200,
-  "scope": "Independent exhaustive suffix feasibility/page assignment using unconstrained measured line heights, not a second metrics implementation",
-  "errors": []
-}

@@ -1,8 +1,0 @@
-{
-  "passed": true,
-  "scope": "Only OFDRW.NET candidate tracked/unignored files; selected filename/type and literal credential patterns, not exhaustive assurance",
-  "fileCountAtScan": 1654,
-  "findings": [],
-  "privateRemote": "https://github.com/729827930/OFDRW.NET.git",
-  "noNewRuntimeDependency": true
-}

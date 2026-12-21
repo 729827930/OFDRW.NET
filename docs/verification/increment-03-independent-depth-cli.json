@@ -1,7 +1,0 @@
-{
-  "passed": true,
-  "exitCode": 1,
-  "stderr": "XML nesting depth limit exceeded.",
-  "depth": 1000,
-  "PATH": ""
-}

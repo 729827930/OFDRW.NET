@@ -1,5 +1,0 @@
-{
-  "scope": "Owned SyntheticFont authored fixture, existing repository MIT; head timestamps modified through already audited FontTools to create unique valid checksummed bytes for aggregate cache tests; no new external font",
-  "source": "/workspace/OFDRW.NET/artifacts/local-increment-23/assets-initial/synthetic.ttf",
-  "noSubsetCase": "Same owned font with OS/2.fsType0x0100 technical policy bit only"
-}

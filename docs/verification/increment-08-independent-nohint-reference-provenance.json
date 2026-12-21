@@ -1,6 +1,0 @@
-{
-  "source": "/workspace/OFDRW.NET/tests/Ofdrw.Tests/Fixtures/LayoutFont/OfdrwLayoutCJK-Regular.otf",
-  "reference": "/tmp/ofdrw-independent-eighth/OfdrwReviewNoHints.otf",
-  "method": "FontTools subset hinting=False; separate renamed OFL derivative for unhinted oracle; no production font change",
-  "unchangedOutlineRecordingForUsedCharacters": 40
-}

@@ -1,6 +1,0 @@
-Microsoft (R) Visual C# Compiler version 5.9.0-1.26523.112 (5a2162bea6845eabc1fc721624a43568c65db3b1)
-Copyright (C) Microsoft Corporation. All rights reserved.
-
-artifacts/local-increment-25/independent/probe-source/AttachmentFlowProbe.cs(16,128): error CS1525: Invalid expression term ')'
-artifacts/local-increment-25/independent/probe-source/AttachmentFlowProbe.cs(16,128): error CS1002: ; expected
-artifacts/local-increment-25/independent/probe-source/AttachmentFlowProbe.cs(16,128): error CS1513: } expected

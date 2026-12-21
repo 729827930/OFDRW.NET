@@ -1,8 +1,0 @@
-{
-  "passed": true,
-  "randomCases": 200,
-  "operationsPerCase": 20,
-  "cropExactPixels": true,
-  "metadataIdentityBound": true,
-  "callerReadersStillOpen": true
-}

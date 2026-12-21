@@ -1,6 +1,0 @@
-{
-  "passed": false,
-  "classification": "reviewer harness syntax error before product/PDF check",
-  "error": "else100 token missing space",
-  "productFailure": false
-}

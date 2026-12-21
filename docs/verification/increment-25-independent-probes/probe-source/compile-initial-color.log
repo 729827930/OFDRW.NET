@@ -1,5 +1,0 @@
-Microsoft (R) Visual C# Compiler version 5.9.0-1.26523.112 (5a2162bea6845eabc1fc721624a43568c65db3b1)
-Copyright (C) Microsoft Corporation. All rights reserved.
-
-artifacts/local-increment-25/independent/probe-source/AttachmentFlowProbe.cs(9,371): error CS1503: Argument 5: cannot convert from 'Ofdrw.Core.Rgba' to 'Ofdrw.Core.RgbColor?'
-artifacts/local-increment-25/independent/probe-source/AttachmentFlowProbe.cs(10,93): warning CS8632: The annotation for nullable reference types should only be used in code within a '#nullable' annotations context.

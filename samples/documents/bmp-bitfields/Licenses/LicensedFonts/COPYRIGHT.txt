@@ -1,3 +1,0 @@
-Copyright 2014-2021 Adobe (http://www.adobe.com/).
-Derived test subset of Noto Sans CJK SC; renamed Ofdrw Test CJK.
-Font asset is SIL OFL 1.1, separately from the repository MIT code.

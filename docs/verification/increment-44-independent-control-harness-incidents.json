@@ -1,5 +1,0 @@
-{
-  "finiteControl": "First diagnostic emitted17significant-digit formatting; replaced with exact Fraction64decimal expansion to ensure PDF numeric lexical syntax. Four failed measurements unchanged; first report retained.",
-  "type1Control": "Initial pypdf FloatObject silently serialized8digit precision; replaced only independent control number serializer with64digit Fraction values. Default precision attempt retained. Escaped newline spelling corrected in generator with unchanged measurements.",
-  "additionalIeeeControl": "Separate diagnostic, not replacement expected reference; exact Fraction failure retained."
-}

@@ -1,9 +1,0 @@
-{
-  "command": "final published extract-region tiny-positive-region.ofd 1 1000000000 22 1e-300 1e-300",
-  "exit": 0,
-  "stdout": "{\n  \"Page\": 1,\n  \"Document\": 0,\n  \"Region\": {\n    \"X\": 1000000000,\n    \"Y\": 22,\n    \"Width\": 1E-300,\n    \"Height\": 1E-300\n  },\n  \"Scope\": \"Direct host/PageBlock source baselines\",\n  \"Hits\": []\n}",
-  "stderr": "",
-  "expectedText": "A",
-  "computedRightEqualsLeft": true,
-  "computedBottomEqualsTop": true
-}

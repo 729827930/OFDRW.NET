@@ -1,1 +1,0 @@
-{"passed": true, "producerFillAlpha255AndPathAlphaEffectiveVerified": true, "inputColorAlpha": 128, "inputPathAlpha": 128, "apiEffectiveAlpha": 64, "expectedRGB": [241, 196, 206], "checkedInteriorPixels": 400, "maxChannelError": {"native": 0, "pdftocairo": 0, "pdftoppm": 0}, "noEffectiveAlphaDoubleApplied": true}

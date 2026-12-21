@@ -1,4 +1,0 @@
-{
-  "productFailure": false,
-  "reason": "Reviewer fixture declared template Foreground in Document but omitted reference ZOrder; the selected reader intentionally uses reference order or Body fallback. Thus actual source scene paints template before host body. Corrected owned fixture adds explicit reference Foreground; no product change."
-}

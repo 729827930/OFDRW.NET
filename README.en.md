@@ -197,7 +197,7 @@ powershell -ExecutionPolicy Bypass -File scripts/verify-openssl-interop.ps1
 - **[docs/inventory/migration-status.json](docs/inventory/migration-status.json)** — Machine-readable inventory
 - **[docs/DEPENDENCIES.md](docs/DEPENDENCIES.md)** — Dependency & third-party license audit
 - **[docs/VISUAL-STATUS.md](docs/VISUAL-STATUS.md)** — Strict pixel comparison status
-- **[CONTRIBUTING.md](CONTRIBUTING.md)** · **[SECURITY.md](SECURITY.md)** · **[HANDOFF.md](HANDOFF.md)**
+- **[CONTRIBUTING.md](CONTRIBUTING.md)** · **[SECURITY.md](SECURITY.md)**
 
 ---
 

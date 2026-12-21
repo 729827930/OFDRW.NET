@@ -1,1 +1,0 @@
-Generated test document/plans/docs: repository MIT. Embedded renamed LayoutFont and LicensedFonts real CJK subsets: adjacent OFL1.1 and separate original copyright notices; see tests fixture provenance. No original upstream OFD/font payload is included here. PDF uses Type3/vector outline forms plus Unicode text, not original font-program embedding.

@@ -1,9 +1,0 @@
-{
-  "upstreamCommit": "cfff87a210109080fbdf2bdf4025da5c3a70d3a3",
-  "counts": {
-    "Partial": 79,
-    "Pending": 491,
-    "Complete": 0
-  },
-  "newScope": "original-host appearance field matrix, explicit RGB resource and inheritance; no Complete promotion"
-}

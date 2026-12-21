@@ -1,7 +1,0 @@
-{
-  "passed": true,
-  "validCurrentReportPassesExactReportGuard": true,
-  "originalTruncatedCounterexampleRejected": true,
-  "helperSHA256": "62947d1ae38823cb0111faceaafdd69bc601658a77b7871da46e26f1f960407d",
-  "noArchiveOrProductFilesystemMutation": true
-}

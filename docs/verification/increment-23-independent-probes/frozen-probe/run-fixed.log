@@ -1,6 +1,0 @@
-Unhandled exception. System.IO.IOException: The file '/workspace/OFDRW.NET/artifacts/local-increment-23/independent/own-text-source.ofd' already exists.
-   at System.IO.FileSystem.LinkOrCopyFile(String sourceFullPath, String destFullPath)
-   at System.IO.FileSystem.MoveFile(String sourceFullPath, String destFullPath, Boolean overwrite)
-   at System.IO.File.Move(String sourceFileName, String destFileName, Boolean overwrite)
-   at Ofdrw.Packaging.OfdPackageBuilder.Write(String path, Boolean overwrite)
-   at Probe.Main(String[] args)

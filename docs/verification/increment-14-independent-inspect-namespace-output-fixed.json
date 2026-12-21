@@ -1,9 +1,0 @@
-{
-  "exit": 1,
-  "inputPageXMLBytes": 34768,
-  "sharedNamespaceCharacters": 32778,
-  "objects": 64,
-  "stdoutBytes": 0,
-  "stderr": "Unsupported: inspect-objects supports direct OFD TextObject,PathObject and ImageObject only.\n",
-  "scope": "Regression of original bounded64node32KiB sharedURI control. ExactQName/unsupportedname rejection now occurs before expandedKind serialization; stdout0 handledexit1."
-}
