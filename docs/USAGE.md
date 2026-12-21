@@ -250,7 +250,7 @@ Func<PdfFontReference, PdfResolvedFont?> customResolver = fontRef =>
 ```csharp
 using Ofdrw.Net;
 
-// 支持 PNG / JPEG / BMP / GIF / TIFF（亦支持纯托管解码 JP2 / J2K）
+// 支持 PNG / JPEG / BMP / GIF / TIFF（亦支持纯托管解码 JP2 / J2K / JB2）
 OfdToolkit.FromImages(["scan1.png", "scan2.jpg"], "scans.ofd");
 
 // 纯文本自动分页

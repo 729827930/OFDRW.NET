@@ -234,6 +234,7 @@ tests=tests.Concat(M06AdvancedGraphicsTests.Cases).ToArray();
 tests=tests.Concat(M07DomAndMultiDocTests.Cases).ToArray();
 tests=tests.Concat(M08StreamingZip64Tests.Cases).ToArray();
 tests=tests.Concat(M09Jpeg2000Tests.Cases).ToArray();
+tests=tests.Concat(M10Jbig2Tests.Cases).ToArray();
 if(args.Length!=0&&args.Length!=1&&args.Length!=3){Console.Error.WriteLine("tests [results.xml [--class ExactDeclaringType]]");return 2;}
 if(args.Length==3)
 {

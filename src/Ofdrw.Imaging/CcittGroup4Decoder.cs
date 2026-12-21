@@ -22,7 +22,7 @@ internal static class CcittGroup4Decoder
         for(var i=0;i<c.Length;i++)Add(c[i],1792+64*i);
         return d;
     }
-    internal static int DecodeStrip(ReadOnlySpan<byte> source,int width,int rows,uint photo,byte[] pixels,int output,int[] first,int[] second,ref long work,long maxWork,uint compression=4,uint t4Options=0,uint fillOrder=1)
+    internal static int DecodeStrip(ReadOnlySpan<byte> source,int width,int rows,uint photo,byte[] pixels,int output,int[] first,int[] second,ref long work,long maxWork,uint compression=4,uint t4Options=0,uint fillOrder=1,bool requireEofb=true)
     {
         var input=new Bits(source,ref work,maxWork,fillOrder==2);var reference=first;var current=second;var referenceCount=2;
         var hasReference=compression==4||(compression==3&&(t4Options&1)!=0);
@@ -81,7 +81,7 @@ internal static class CcittGroup4Decoder
         }
         // Deliberately strict TIFF subset: full row count, EOFB, then only the
         // minimum zero bits to the byte boundary. No early-white reconstruction.
-        if(compression==4)input.End();else input.PlainEnd();return output;
+        if(compression==4){if(requireEofb)input.End();else input.OptionalEnd();}else input.PlainEnd();return output;
     }
     private static void Append(int[] changes,ref int count,int position,int width,ref Bits input)
     {
@@ -154,6 +154,18 @@ internal static class CcittGroup4Decoder
             for(var i=0;i<24;i++)if(Bit()!= (i%12==11?1:0))throw new InvalidDataException("CCITT EOFB is missing or malformed.");
             while((position&7)!=0)if(Bit()!=0)throw new InvalidDataException("CCITT nonzero final padding is unsupported.");
             if(position/8!=data.Length)throw new InvalidDataException("CCITT surplus bytes after EOFB are unsupported.");
+        }
+        internal void OptionalEnd()
+        {
+            // JBIG2 MMR (ITU-T T.88 §6.2.6): EOFB is optional; consume 24-bit EOFB when present, otherwise byte-align.
+            var remainingBits=data.Length*8-position;
+            if(remainingBits>=24)
+            {
+                var saved=position;var isEofb=true;
+                for(var i=0;i<24;i++)if(Bit()!=(i%12==11?1:0)){isEofb=false;break;}
+                if(!isEofb)position=saved;
+            }
+            while((position&7)!=0)if(Bit()!=0)throw new InvalidDataException("JBIG2 MMR nonzero final padding.");
         }
     }
 }

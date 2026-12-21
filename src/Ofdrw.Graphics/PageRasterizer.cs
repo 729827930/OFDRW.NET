@@ -576,6 +576,7 @@ public static class PageRasterizer
             else if(actual=="GIF"){var decoded=Ofdrw.Imaging.GifDecoder.Decode(bytes,new(MaxWork:64*1024*1024-state.Work));Charge(decoded.WorkUnits);image=new(decoded.Width,decoded.Height,decoded.Rgba);}
             else if(actual=="TIFF"){var decoded=Ofdrw.Imaging.TiffDecoder.Decode(bytes,new(MaxWork:64*1024*1024-state.Work));Charge(decoded.WorkUnits);image=new(decoded.Width,decoded.Height,decoded.Rgba);}
             else if(actual is "JP2" or "J2K"){var decoded=Ofdrw.Imaging.Jpeg2000Decoder.Decode(bytes,new(MaxWork:64*1024*1024-state.Work));Charge(decoded.WorkUnits);image=new(decoded.Width,decoded.Height,decoded.Rgba);}
+            else if(actual=="JB2"){var decoded=Ofdrw.Imaging.Jbig2Decoder.Decode(bytes,new(MaxWork:64*1024*1024-state.Work));Charge(decoded.WorkUnits);image=new(decoded.Width,decoded.Height,decoded.Rgba);}
             else image=PngImage.Decode(bytes);
             state.ImagePixels+=(long)image.Width*image.Height;
             if(state.ImagePixels>8*1024*1024)throw new InvalidDataException("Page image pixel limit exceeded.");state.Images.Add(path,(image,actual));return image;

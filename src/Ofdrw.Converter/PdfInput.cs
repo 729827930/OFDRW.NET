@@ -716,6 +716,7 @@ internal sealed class PdfReader
                 "FlateDecode"=>ApplyPredictor(Inflate(current),dp),
                 "CCITTFaxDecode"=>DecodeCcittFax(current,stream.Dict,dp),
                 "JPXDecode"=>DecodeJpx(current,stream.Dict),
+                "JBIG2Decode"=>DecodeJbig2(current,dp),
                 _=>throw new NotSupportedException("PDF stream filter is unsupported: "+f)
             };
             if(current.LongLength>limits.MaxStreamBytes)throw new InvalidDataException("PDF decoded stream limit exceeded.");
@@ -938,6 +939,26 @@ internal sealed class PdfReader
         var rgb=new byte[px*3];
         for(var i=0;i<px;i++){rgb[i*3]=decoded.Rgba[i*4];rgb[i*3+1]=decoded.Rgba[i*4+1];rgb[i*3+2]=decoded.Rgba[i*4+2];}
         return rgb;
+    }
+    private byte[] DecodeJbig2(byte[] input,PdfDict? dp)
+    {
+        byte[] globals=[];
+        if(dp is not null&&dp.TryGetValue("JBIG2Globals",out var gObj)&&Resolve(gObj) is PdfStream gStream)
+            globals=DecodeStream(gStream);
+        var decoded=Ofdrw.Imaging.Jbig2Decoder.DecodeEmbedded(input,globals,new(MaxPixels:Math.Max(1,Math.Min(16_777_216L,limits.MaxStreamBytes*8L))));
+        var rowBytes=(decoded.Width+7)/8;
+        var outBytes=new byte[rowBytes*decoded.Height];
+        // Pack 1bpp MSB-first matching PDF DeviceGray 1bpc default Decode [0 1]: 0=black, 1=white.
+        for(var y=0;y<decoded.Height;y++)
+        {
+            var rOff=y*rowBytes;
+            var pOff=y*decoded.Width;
+            for(var x=0;x<decoded.Width;x++)
+            {
+                if(decoded.Rgba[(pOff+x)*4]>=128)outBytes[rOff+(x>>3)]|=(byte)(0x80>>(x&7));
+            }
+        }
+        return outBytes;
     }
     internal byte[] ReadDecodedContent(PdfDict page)
     {

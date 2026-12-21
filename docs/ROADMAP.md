@@ -43,7 +43,7 @@
 | `M07` | 可变 DOM 包装与多文档（`Doc_0`/`Doc_1`...）编辑支持 | Java `ofdrw-core` / `pkg` / `tool` 对齐 | `Ofdrw.Core`, `Ofdrw.Packaging`, `Ofdrw.Tool` | P2 / 中高 | `[x] 已完成` |
 | `M08` | 流式 ZIP64 大文件容器读写 | Java `ofdrw-pkg` / OFD-H 大归档增强 | `Ofdrw.Packaging`, `Ofdrw.Medical` | P2 / 中高 | `[x] 已完成` |
 | `M09` | 纯托管 JPEG2000（JP2 / J2K）静态图像解码器 | OFD-H §7.2.d / PDF `/JPXDecode` | `Ofdrw.Imaging`, `Ofdrw.Graphics`, `Ofdrw.Converter` | P3 / 高 | `[x] 已完成` |
-| `M10` | 纯托管 JBIG2 二值扫描图像解码器 | OFD-H §7.2.d / PDF `/JBIG2Decode` | `Ofdrw.Imaging`, `Ofdrw.Graphics`, `Ofdrw.Converter` | P3 / 极高 | `[ ] 待开始` |
+| `M10` | 纯托管 JBIG2 二值扫描图像解码器 | OFD-H §7.2.d / PDF `/JBIG2Decode` | `Ofdrw.Imaging`, `Ofdrw.Graphics`, `Ofdrw.Converter` | P3 / 极高 | `[x] 已完成` |
 
 ---
 
@@ -234,11 +234,11 @@
   - `src/Ofdrw.Graphics/PageRasterizer.cs`
   - `src/Ofdrw.Converter/PdfExporter.cs`、`src/Ofdrw.Converter/PdfOfdConverter.cs`
 - **具体交付清单**：
-  - [ ] 实现 ITU-T T.88 JBIG2 文件头/段头解析（支持顺序/随机组织模式及独立全局段 `Globals` 注入）。
-  - [ ] 实现通用区域（Generic Region）算术解码与 MMR/Group4（复用已有 `CcittGroup4Decoder`）解码。
-  - [ ] 实现符号字典（Symbol Dictionary）与文本区域（Text Region）解码及引用重组。
-  - [ ] 实现精细化区域（Generic Refinement）与半色调区域（Halftone Region）解码。
-  - [ ] 接入严格符号数/像素/预算上限，接入 `Ofdrw.Imaging`、`PageRasterizer`、`PdfExporter` 与 `PdfOfdConverter`（`/JBIG2Decode`）。
+  - [x] 实现 ITU-T T.88 JBIG2 文件头/段头解析（支持顺序/随机组织模式及独立全局段 `Globals` 注入）。
+  - [x] 实现通用区域（Generic Region）算术解码与 MMR/Group4（复用已有 `CcittGroup4Decoder`）解码。
+  - [x] 实现符号字典（Symbol Dictionary）与文本区域（Text Region）解码及引用重组。
+  - [x] 实现精细化区域（Generic Refinement）与半色调区域（Halftone Region）解码。
+  - [x] 接入严格符号数/像素/预算上限，接入 `Ofdrw.Imaging`、`PageRasterizer`、`PdfExporter` 与 `PdfOfdConverter`（`/JBIG2Decode`）。
 - **验收标准**：
   - 涵盖 MMR、通用算术、符号字典+文本区域、Refinement 及 PDF 全局段 `JBIG2Globals` 的标准测试样本解码像素零误差匹配参考输出。
   - 畸形段长度、递归引用与炸弹尺寸在解码前被安全拒绝；端到端 PDF/OFD 转换预览通过；双 TFM 全量测试通过。

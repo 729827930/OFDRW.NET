@@ -2,7 +2,7 @@ namespace Ofdrw.Imaging;
 
 /// <summary>
 /// ISO/IEC 15444-1 Annex C / ITU-T T.88 Annex E 47-state MQ adaptive binary arithmetic coder.
-/// Shared by both <see cref="Jpeg2000Decoder"/> (M09) and <c>Jbig2Decoder</c> (M10).
+/// Shared by both <see cref="Jpeg2000Decoder"/> (M09) and <see cref="Jbig2Decoder"/> (M10).
 /// </summary>
 internal static class MqTables
 {
@@ -308,6 +308,51 @@ internal sealed class MqEncoder
     {
         byte uniform = MqTables.Pack(46, 0);
         EncodeBit(ref uniform, d & 1);
+    }
+
+    /// <summary>Encodes a signed integer per ITU-T T.88 Annex A (IAI procedures). Pass <see cref="int.MinValue"/> for OOB.</summary>
+    internal void EncodeInt(byte[] cx, int value)
+    {
+        int prev = 1;
+        void WriteCtx(int bit)
+        {
+            EncodeBit(ref cx[prev], bit & 1);
+            prev = prev < 256 ? (prev << 1) | bit : ((prev << 1) | bit) & 511 | 256;
+        }
+        void WriteBits(int n, int v)
+        {
+            for (var i = n - 1; i >= 0; i--) WriteCtx((v >> i) & 1);
+        }
+
+        if (value == int.MinValue)
+        {
+            WriteCtx(1);
+            WriteCtx(0);
+            WriteBits(2, 0);
+            return;
+        }
+
+        var s = value < 0 ? 1 : 0;
+        var v = value < 0 ? -value : value;
+        WriteCtx(s);
+        if (v < 4) { WriteCtx(0); WriteBits(2, v); }
+        else if (v < 20) { WriteCtx(1); WriteCtx(0); WriteBits(4, v - 4); }
+        else if (v < 84) { WriteCtx(1); WriteCtx(1); WriteCtx(0); WriteBits(6, v - 20); }
+        else if (v < 340) { WriteCtx(1); WriteCtx(1); WriteCtx(1); WriteCtx(0); WriteBits(8, v - 84); }
+        else if (v < 4436) { WriteCtx(1); WriteCtx(1); WriteCtx(1); WriteCtx(1); WriteCtx(0); WriteBits(12, v - 340); }
+        else { WriteCtx(1); WriteCtx(1); WriteCtx(1); WriteCtx(1); WriteCtx(1); WriteBits(32, v - 4436); }
+    }
+
+    /// <summary>Encodes a fixed-width symbol ID per ITU-T T.88 Annex A.3 (IAID).</summary>
+    internal void EncodeIaid(byte[] cx, int codeLen, int symbolId)
+    {
+        int prev = 1;
+        for (var i = codeLen - 1; i >= 0; i--)
+        {
+            var bit = (symbolId >> i) & 1;
+            EncodeBit(ref cx[prev], bit);
+            prev = (prev << 1) | bit;
+        }
     }
 
     private void RenormE()
