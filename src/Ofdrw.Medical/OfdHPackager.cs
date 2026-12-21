@@ -1249,6 +1249,9 @@ public static class OfdHPackager
         return dict;
     }
 
+    internal static byte[] LinearizeBytes(byte[] ofdBytes)
+        => WriteParts(ReadAllParts(ofdBytes), linearize: true);
+
     private static byte[] WriteParts(Dictionary<string, byte[]> parts, bool linearize)
     {
         var builder = new OfdPackageBuilder { LinearizeEntries = linearize };

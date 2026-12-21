@@ -460,7 +460,7 @@ File.WriteAllBytes("archive_ready.ofd", strict.PackageBytes);
 
 ## 11. OFD-H 电子病历版式文档（GB/T 48666—2026）
 
-`Ofdrw.Medical`（已聚合进 `Ofdrw.Net`）提供面向 **GB/T 48666—2026《电子病历版式文档技术要求》** 的打包、双层 OCR 构建、历史版本附件追加与 18 项条款只读合规校验：
+`Ofdrw.Medical`（已聚合进 `Ofdrw.Net`）提供面向 **GB/T 48666—2026《电子病历版式文档技术要求》** 的打包、双层 OCR 构建、历史版本附件追加与 20 项条款只读合规校验：
 
 ```csharp
 using Ofdrw.Converter;
@@ -518,7 +518,7 @@ byte[] doubleLayer = OfdToolkit.CreateDoubleLayerOfdH(
     fallbackFont,
     new OfdHPackageOptions(meta));
 
-// 5. 读取摘要与执行 18 项条款合规检查（只读）
+// 5. 读取摘要与执行 20 项条款合规检查（只读）
 byte[] ofdHBytes = File.ReadAllBytes("orders_OFD-H.ofd");
 OfdHDocumentInfo info = OfdToolkit.ReadOfdHInfo(ofdHBytes);
 OfdHValidationReport report = OfdToolkit.ValidateOfdH(ofdHBytes, trust);
@@ -533,6 +533,40 @@ foreach (var clause in report.Clauses)
 > - 患者维度跨病历组合与交换脱敏：`OfdToolkit.CombineOfdHForExchange(packages, new OfdHCombineOptions(...) { StripMachineReadable = true, DeIdentifyMetadata = true, ReSignContainer = ... })`；
 > - 高级归档与防夹带：`OfdToolkit.AppendOfdHVersionSnapshot(...)`（`Versions`）、`OfdHPackager.AppendHistoryAttachment(...)`（历史附件）、`OfdHPackager.WriteDocInfoRevision(...)`（`DocInfo_N.xml`）、`OfdToolkit.AttachOfdHEntryManifest(...)`（`OFDEntries.xml`）。
 > - `OfdToolkit.ValidateOfdH` 现覆盖 **20 项 GB/T 48666—2026 条款**（含 `OFDH_TIMESTAMP` 与 `OFDH_ENTRY_MANIFEST`）。
+
+### 11.1 关键词自动定位与防重叠签章（M01）
+
+适用于医嘱单、病历文书、合同等多方连续签署场景：自动查找关键词位置（支持 >32 页分片检索）、读取既有印章可见包围盒（骑缝章自动按 `Clip` 计算），在页面边距内按方向偏移并避让重叠，同时支持首次签章与追签（保留 OFD-H 线性化顺序与签后注释排除策略）：
+
+```csharp
+using Ofdrw.Medical;
+using Ofdrw.Net;
+using Ofdrw.Tool;
+
+// 1. 仅预览定位计划（不修改原文件）
+var stampOptions = new OfdKeywordStampOptions(["医师签名："], StampWidthMm: 24, StampHeightMm: 12)
+{
+    Direction = OfdStampDirection.Right,
+    GapXMm = 2.0,
+    CollisionPolicy = OfdStampCollisionPolicy.ShiftHorizontalThenVertical,
+    CollisionGapMm = 1.5,
+    MatchSelection = OfdStampMatchSelection.All
+};
+OfdKeywordStampPlan plan = OfdToolkit.PlanKeywordStamps("orders_OFD-H.ofd", stampOptions);
+
+// 2. 自动定位并签章（首次签署；再次针对同一关键词调用会自动向右/向下避让无重叠）
+var ses = new OfdSesSignContainerOptions(sealDer, privateKey32Bytes, certDer);
+OfdKeywordSignResult sign1 = OfdToolkit.SignByKeyword(
+    "orders_OFD-H.ofd",
+    "orders_signed_1.ofd",
+    new OfdKeywordSignOptions(ses, stampOptions));
+
+// 3. 如需追签模式（不覆盖 OFD.xml），可显式指定 SignMode = OfdSignMode.ContinueSign
+OfdKeywordSignResult sign2 = OfdToolkit.SignByKeyword(
+    "orders_signed_1.ofd",
+    "orders_signed_2.ofd",
+    new OfdKeywordSignOptions(ses, stampOptions) { SignMode = OfdSignMode.ContinueSign });
+```
 
 ---
 

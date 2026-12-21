@@ -24,7 +24,11 @@ internal static class OfdHMedicalTests
         ("OFD-H supports Versions snapshot, DocInfo revision, and OFDEntries anti-smuggling manifest", VersionsDocInfoAndEntryManifest),
         ("FlowAlignment.Justify distributes extra advance across wrapped lines while keeping final line left-aligned", FlowJustifyAlignment),
         ("Rotated PDF text matrix converts cleanly with AllowTransformedTextMatrix and refuses by default", RotatedPdfTextMatrix),
-        ("OfdToolkit supports SplitPages, FromTiff, ToHtml on OFD-H, GetSeals, GetVersions, EmbedTrueTypeFonts, and EmitTextElements", ExtendedToolkitFacades)
+        ("OfdToolkit supports SplitPages, FromTiff, ToHtml on OFD-H, GetSeals, GetVersions, EmbedTrueTypeFonts, and EmitTextElements", ExtendedToolkitFacades),
+        ("M01: Keyword stamp signer places non-overlapping chained SES v4 stamps on multi-page OFD-H and passes validation", M01MultiPageChainedKeywordSigning),
+        ("M01: Keyword stamp signer honors all 5 directions, match selection strategies, and page filters", M01DirectionsAndMatchSelection),
+        ("M01: Keyword stamp signer handles edge wrapping, page clamping, and explicit failure cases", M01EdgeWrappingClampAndFailures),
+        ("M01: Keyword stamp signer uses clipped visible bounds for riding seals without false collisions", M01RidingSealClipAwareObstacles)
     ];
 
     static readonly byte[] RootPriv = Convert.FromHexString("1111111111111111111111111111111111111111111111111111111111111111");
@@ -640,5 +644,307 @@ internal static class OfdHMedicalTests
         bw.Write((ushort)8); bw.Write((ushort)8); bw.Write((ushort)8);
         bw.Write([255, 0, 0, 0, 255, 0, 0, 0, 255, 255, 255, 0]);
         return ms.ToArray();
+    }
+
+    static bool BoxesOverlap(Box a, Box b, double eps = 1e-6)
+        => a.X < b.X + b.Width - eps && a.X + a.Width - eps > b.X
+           && a.Y < b.Y + b.Height - eps && a.Y + a.Height - eps > b.Y;
+
+    static byte[] BuildTwoPageMedicalOfdH(byte[] font)
+    {
+        var doc = new FixedDocumentBuilder(SampleMetadata("m01-doc-1").ToDocumentInfo());
+        var fontId = doc.AddEmbeddedFont("F1", font);
+        for (var p = 0; p < 2; p++)
+        {
+            var page = doc.AddPage(new Box(0, 0, 210, 297));
+            page.AddText($"AV-{p + 1} SIGN:", new Box(20, 220, 45, 12), fontId, 4.0);
+            page.AddText("NURSE:", new Box(20, 250, 35, 12), fontId, 4.0);
+        }
+        using var ms = new MemoryStream();
+        doc.Write(ms);
+        return OfdToolkit.PackageAsOfdH(ms.ToArray(), new OfdHPackageOptions(SampleMetadata("m01-doc-1"))
+        {
+            MachineReadable = SampleMr(OfdHMachineReadableFormat.Xml, storeAsCustomTag: true),
+            EnablePostSignAnnotations = true,
+            IncludeEntryManifest = true
+        });
+    }
+
+    static byte[] CreateTestSealV4(byte[] certDer, byte[] privKey)
+    {
+        var sealInfo = new SesV4SealInfo(
+            new SesHeader("ES", 4, "OFDRW-TEST"),
+            "ES-M01-001",
+            new SesV4Property(1, "测试医师章", 1, [certDer], [], T0.UtcDateTime.ToString("yyyyMMddHHmmss'Z'"), T0.UtcDateTime.ToString("yyyyMMddHHmmss'Z'"), T2.UtcDateTime.ToString("yyyyMMddHHmmss'Z'")),
+            new SesPicture("PNG", PngEncoder.EncodeRgb(4, 4, new byte[4 * 4 * 3]), 20, 20),
+            []);
+        return OfdDocumentSigning.CreateSignedSealV4(sealInfo, certDer, privKey, FixedK);
+    }
+
+    static void M01MultiPageChainedKeywordSigning()
+    {
+        var font = File.ReadAllBytes(FontPath());
+        var (_, leaf, trust) = CreateTrustChain();
+        var sealDer = CreateTestSealV4(leaf, LeafPriv);
+        var ofdH = BuildTwoPageMedicalOfdH(font);
+        var ses = new OfdSesSignContainerOptions(sealDer, LeafPriv, leaf, "20261221174800Z", FixedK);
+
+        // First doctor signs all occurrences of "SIGN:"
+        var sign1 = OfdToolkit.SignByKeyword(ofdH, new OfdKeywordSignOptions(
+            ses,
+            new OfdKeywordStampOptions(["SIGN:"], StampWidthMm: 22, StampHeightMm: 10)
+            {
+                Direction = OfdStampDirection.Right,
+                GapXMm = 2.0,
+                MatchSelection = OfdStampMatchSelection.All
+            })
+        {
+            SignatureDateTime = "20261221174800"
+        });
+        Eq(2, sign1.Plan.Placements.Count);
+        Eq(0, sign1.Plan.ExistingStampCount);
+        Yes(sign1.Plan.Placements.All(p => !p.WasShiftedForCollision), "First sign should not shift for collisions.");
+        Yes(sign1.Plan.Placements.All(p => p.FinalBoundary.X > p.KeywordBox.X + p.KeywordBox.Width), "Stamp should sit right of keyword.");
+
+        // Second doctor signs the exact same keyword — must shift automatically with zero overlap
+        var sign2 = OfdToolkit.SignByKeyword(sign1.PackageBytes, new OfdKeywordSignOptions(
+            ses,
+            new OfdKeywordStampOptions(["SIGN:"], StampWidthMm: 22, StampHeightMm: 10)
+            {
+                Direction = OfdStampDirection.Right,
+                GapXMm = 2.0,
+                CollisionGapMm = 1.5,
+                MatchSelection = OfdStampMatchSelection.All
+            })
+        {
+            SignatureDateTime = "20261221174900"
+        });
+        Eq(2, sign2.Plan.ExistingStampCount);
+        Eq(2, sign2.Plan.Placements.Count);
+        Yes(sign2.Plan.Placements.All(p => p.WasShiftedForCollision && p.CollisionShiftCount >= 1), "Second sign must detect collision and shift.");
+        for (var i = 0; i < 2; i++)
+        {
+            var b1 = sign1.Plan.Placements[i].FinalBoundary;
+            var b2 = sign2.Plan.Placements[i].FinalBoundary;
+            Yes(!BoxesOverlap(b1, b2), $"Stamps on page {i + 1} overlapped: {b1} vs {b2}");
+            Yes(b2.X >= b1.X + b1.Width + 1.5 - 1e-4, $"Expected at least 1.5mm clearance on page {i + 1}.");
+            Yes(sign1.Plan.Placements[i].StampAnnot.Id != sign2.Plan.Placements[i].StampAnnot.Id, "Expected unique StampAnnot IDs.");
+        }
+
+        // Validate signatures, seals, and OFD-H compliance (including linearization)
+        var seals = OfdToolkit.GetSeals(sign2.PackageBytes);
+        Eq(2, seals.Count);
+        Eq(2, seals[0].StampAnnots.Count);
+        Eq(2, seals[1].StampAnnots.Count);
+        var sigReport = OfdToolkit.ValidateSignatures(sign2.PackageBytes, trust);
+        Yes(sigReport.AllValid, "Expected both chained signatures to be valid.");
+        Eq("VERIFIED", sigReport.CertificateTrustStatus);
+        var ofdHReport = OfdToolkit.ValidateOfdH(sign2.PackageBytes, trust);
+        Yes(ofdHReport.AllRequiredPassed, "Expected OFD-H validation to pass after chained SignByKeyword.");
+        Yes(OfdToolkit.ReadOfdHInfo(sign2.PackageBytes).IsLinearized, "Expected linearization to be preserved.");
+
+        // Explicit ContinueSign on a different keyword below
+        var sign3 = OfdToolkit.SignByKeyword(sign2.PackageBytes, new OfdKeywordSignOptions(
+            ses,
+            new OfdKeywordStampOptions(["NURSE:"], StampWidthMm: 22, StampHeightMm: 10)
+            {
+                Direction = OfdStampDirection.Below,
+                GapYMm = 1.5,
+                MatchSelection = OfdStampMatchSelection.FirstPerPage
+            })
+        {
+            SignMode = OfdSignMode.ContinueSign,
+            SignatureDateTime = "20261221175000"
+        });
+        Eq(3, OfdToolkit.GetSeals(sign3.PackageBytes).Count);
+        using (var pkg3 = Ofdrw.Packaging.OfdPackage.Open(new MemoryStream(sign3.PackageBytes, writable: false)))
+        {
+            var r3 = OfdDocumentSigning.Validate(pkg3, 0, new OfdDocumentValidateOptions(
+                RequireOfdXmlAndDocRootCoverage: false, Trust: trust, AllowCompatibilityVariants: true));
+            Yes(r3.AllValid, "Expected all 3 signatures valid under ContinueSign.");
+        }
+    }
+
+    static void M01DirectionsAndMatchSelection()
+    {
+        var font = File.ReadAllBytes(FontPath());
+        var doc = new FixedDocumentBuilder();
+        var fontId = doc.AddEmbeddedFont("F1", font);
+        var p1 = doc.AddPage(new Box(0, 0, 210, 297));
+        p1.AddText("AV", new Box(80, 100, 30, 10), fontId, 4.0);
+        p1.AddText("AV", new Box(80, 150, 30, 10), fontId, 4.0);
+        var p2 = doc.AddPage(new Box(0, 0, 210, 297));
+        p2.AddText("AV", new Box(80, 120, 30, 10), fontId, 4.0);
+        using var ms = new MemoryStream();
+        doc.Write(ms);
+        var bytes = ms.ToArray();
+
+        static bool Near(double a, double b) => Math.Abs(a - b) < 1e-4;
+
+        var right = OfdToolkit.PlanKeywordStamps(bytes, new OfdKeywordStampOptions(["AV"], 20, 10) { Direction = OfdStampDirection.Right, GapXMm = 3, OffsetYMm = 1 });
+        var kw = right.Placements[0].KeywordBox;
+        Yes(Near(right.Placements[0].FinalBoundary.X, kw.X + kw.Width + 3), "Right X mismatch.");
+        Yes(Near(right.Placements[0].FinalBoundary.Y, kw.Y + (kw.Height - 10) / 2.0 + 1), "Right Y mismatch.");
+
+        var left = OfdToolkit.PlanKeywordStamps(bytes, new OfdKeywordStampOptions(["AV"], 20, 10) { Direction = OfdStampDirection.Left, GapXMm = 4 });
+        Yes(Near(left.Placements[0].FinalBoundary.X, kw.X - 4 - 20), "Left X mismatch.");
+
+        var below = OfdToolkit.PlanKeywordStamps(bytes, new OfdKeywordStampOptions(["AV"], 20, 10) { Direction = OfdStampDirection.Below, GapYMm = 2, OffsetXMm = 5 });
+        Yes(Near(below.Placements[0].FinalBoundary.X, kw.X + 5) && Near(below.Placements[0].FinalBoundary.Y, kw.Y + kw.Height + 2), "Below placement mismatch.");
+
+        var above = OfdToolkit.PlanKeywordStamps(bytes, new OfdKeywordStampOptions(["AV"], 20, 10) { Direction = OfdStampDirection.Above, GapYMm = 2 });
+        Yes(Near(above.Placements[0].FinalBoundary.Y, kw.Y - 2 - 10), "Above Y mismatch.");
+
+        var center = OfdToolkit.PlanKeywordStamps(bytes, new OfdKeywordStampOptions(["AV"], 20, 10) { Direction = OfdStampDirection.Center });
+        Yes(Near(center.Placements[0].FinalBoundary.X, kw.X + (kw.Width - 20) / 2.0) && Near(center.Placements[0].FinalBoundary.Y, kw.Y + (kw.Height - 10) / 2.0), "Center mismatch.");
+
+        Eq(3, OfdToolkit.PlanKeywordStamps(bytes, new OfdKeywordStampOptions(["AV"], 20, 10) { MatchSelection = OfdStampMatchSelection.All }).Placements.Count);
+        Eq(2, OfdToolkit.PlanKeywordStamps(bytes, new OfdKeywordStampOptions(["AV"], 20, 10) { MatchSelection = OfdStampMatchSelection.Last }).Placements[0].PageNumber);
+        Eq(2, OfdToolkit.PlanKeywordStamps(bytes, new OfdKeywordStampOptions(["AV"], 20, 10) { MatchSelection = OfdStampMatchSelection.FirstPerPage }).Placements.Count);
+        var lastPerPage = OfdToolkit.PlanKeywordStamps(bytes, new OfdKeywordStampOptions(["AV"], 20, 10) { MatchSelection = OfdStampMatchSelection.LastPerPage });
+        Eq(2, lastPerPage.Placements.Count);
+        Yes(lastPerPage.Placements[0].KeywordBox.Y > 140, "LastPerPage should pick second match on page 1.");
+        var explicitIdx = OfdToolkit.PlanKeywordStamps(bytes, new OfdKeywordStampOptions(["AV"], 20, 10) { MatchSelection = OfdStampMatchSelection.ExplicitIndexes, MatchIndexes = [1] });
+        Eq(1, explicitIdx.Placements.Count);
+        Yes(explicitIdx.Placements[0].KeywordBox.Y > 140, "ExplicitIndexes [1] should pick second match.");
+        var pageFiltered = OfdToolkit.PlanKeywordStamps(bytes, new OfdKeywordStampOptions(["AV"], 20, 10) { MatchSelection = OfdStampMatchSelection.All, PageNumbers = [2] });
+        Eq(1, pageFiltered.Placements.Count);
+        Eq(2, pageFiltered.Placements[0].PageNumber);
+    }
+
+    static void M01EdgeWrappingClampAndFailures()
+    {
+        var font = File.ReadAllBytes(FontPath());
+        var (_, leaf, _) = CreateTrustChain();
+        var doc = new FixedDocumentBuilder();
+        var fontId = doc.AddEmbeddedFont("F1", font);
+        var page = doc.AddPage(new Box(0, 0, 100, 100));
+        // Keyword sits close to right edge so the stamp must clamp and the second stamp must wrap downward.
+        page.AddText("A", new Box(76, 30, 12, 10), fontId, 4.0);
+        using var ms = new MemoryStream();
+        doc.Write(ms);
+        var bytes = ms.ToArray();
+
+        // OutOfBoundsPolicy.Throw rejects right-edge overflow
+        var threwOob = false;
+        try
+        {
+            OfdToolkit.PlanKeywordStamps(bytes, new OfdKeywordStampOptions(["A"], 20, 12)
+            {
+                Direction = OfdStampDirection.Right,
+                GapXMm = 2,
+                PageMarginMm = 2,
+                OutOfBoundsPolicy = OfdStampOutOfBoundsPolicy.Throw
+            });
+        }
+        catch (InvalidOperationException) { threwOob = true; }
+        Yes(threwOob, "Expected InvalidOperationException for OutOfBoundsPolicy.Throw.");
+
+        // ClampToPage clamps to 100 - 2 - 20 = 78mm
+        var s1 = OfdToolkit.SignByKeyword(bytes, new OfdKeywordSignOptions(
+            new OfdDigitalSignContainerOptions(LeafPriv, leaf, FixedK: FixedK),
+            new OfdKeywordStampOptions(["A"], 20, 12)
+            {
+                Direction = OfdStampDirection.Right,
+                GapXMm = 2,
+                PageMarginMm = 2
+            }));
+        Yes(s1.Plan.Placements[0].WasClampedToPage, "Expected first stamp to be clamped to page.");
+        Yes(Math.Abs(s1.Plan.Placements[0].FinalBoundary.X - 78.0) < 1e-4, "Expected clamped X=78mm.");
+
+        // Second stamp wraps downward since rightward space is blocked
+        var p2 = OfdToolkit.PlanKeywordStamps(s1.PackageBytes, new OfdKeywordStampOptions(["A"], 20, 12)
+        {
+            Direction = OfdStampDirection.Right,
+            GapXMm = 2,
+            CollisionGapMm = 2,
+            PageMarginMm = 2
+        });
+        Yes(p2.Placements[0].WasShiftedForCollision, "Expected second stamp to shift downward.");
+        Yes(!BoxesOverlap(s1.Plan.Placements[0].FinalBoundary, p2.Placements[0].FinalBoundary), "Wrapped stamp overlapped first stamp.");
+        Yes(p2.Placements[0].FinalBoundary.Y > s1.Plan.Placements[0].FinalBoundary.Y, "Expected downward wrap near right edge.");
+
+        // FailOnOverlap throws
+        var threwOverlap = false;
+        try
+        {
+            OfdToolkit.PlanKeywordStamps(s1.PackageBytes, new OfdKeywordStampOptions(["A"], 20, 12)
+            {
+                Direction = OfdStampDirection.Right,
+                GapXMm = 2,
+                CollisionPolicy = OfdStampCollisionPolicy.FailOnOverlap
+            });
+        }
+        catch (InvalidOperationException) { threwOverlap = true; }
+        Yes(threwOverlap, "Expected InvalidOperationException for FailOnOverlap.");
+
+        // MaxCollisionSteps = 0 throws when initial slot collides
+        var threwExhausted = false;
+        try
+        {
+            OfdToolkit.PlanKeywordStamps(s1.PackageBytes, new OfdKeywordStampOptions(["A"], 20, 12)
+            {
+                Direction = OfdStampDirection.Right,
+                GapXMm = 2,
+                MaxCollisionSteps = 0
+            });
+        }
+        catch (InvalidOperationException) { threwExhausted = true; }
+        Yes(threwExhausted, "Expected InvalidOperationException when collision steps are exhausted.");
+
+        // Missing keyword: ThrowIfNoMatch=true throws, false returns empty
+        var threwMissing = false;
+        try
+        {
+            OfdToolkit.PlanKeywordStamps(bytes, new OfdKeywordStampOptions(["NOT_PRESENT"], 20, 12));
+        }
+        catch (InvalidOperationException) { threwMissing = true; }
+        Yes(threwMissing, "Expected InvalidOperationException when no keyword matches.");
+        var emptyPlan = OfdToolkit.PlanKeywordStamps(bytes, new OfdKeywordStampOptions(["NOT_PRESENT"], 20, 12) { ThrowIfNoMatch = false });
+        Eq(0, emptyPlan.Placements.Count);
+
+        // Stamp exceeding usable page area throws
+        var threwTooBig = false;
+        try
+        {
+            OfdToolkit.PlanKeywordStamps(bytes, new OfdKeywordStampOptions(["A"], 98, 20) { PageMarginMm = 2 });
+        }
+        catch (InvalidOperationException) { threwTooBig = true; }
+        Yes(threwTooBig, "Expected InvalidOperationException when stamp exceeds usable page area.");
+    }
+
+    static void M01RidingSealClipAwareObstacles()
+    {
+        var font = File.ReadAllBytes(FontPath());
+        var (_, leaf, _) = CreateTrustChain();
+        var doc2 = new FixedDocumentBuilder();
+        var fid2 = doc2.AddEmbeddedFont("F1", font);
+        doc2.AddPage(new Box(0, 0, 210, 297));
+        var page2 = doc2.AddPage(new Box(0, 0, 210, 297));
+        page2.AddText("AV:", new Box(135, 100, 20, 10), fid2, 4.0);
+        using var ms2 = new MemoryStream();
+        doc2.Write(ms2);
+        var unsigned2 = ms2.ToArray();
+
+        IReadOnlyList<OfdStampAnnotSpec> riding;
+        using (var reader2 = OfdReader.Open(new MemoryStream(unsigned2, writable: false)))
+            riding = OfdStampPosition.Riding(reader2, widthMm: 40, heightMm: 40, yMm: 85, rightEdge: true);
+
+        var signed = OfdToolkit.SignWithExternalSigner(
+            unsigned2,
+            new OfdDigitalSignContainerOptions(LeafPriv, leaf, FixedK: FixedK),
+            riding);
+
+        // On page 2, riding seal unclipped Boundary is [170..210], while clipped visible slice is [190..210].
+        // Keyword stamp sits roughly in [157..182], overlapping unclipped boundary but NOT clipped slice.
+        var plan = OfdToolkit.PlanKeywordStamps(signed.PackageBytes, new OfdKeywordStampOptions(["AV:"], 25, 10)
+        {
+            Direction = OfdStampDirection.Right,
+            GapXMm = 2,
+            CollisionGapMm = 1.5
+        });
+        Eq(2, plan.ExistingStampCount);
+        Eq(1, plan.Placements.Count);
+        Yes(!plan.Placements[0].WasShiftedForCollision, "Clipped riding seal on right edge should not falsely block interior stamp.");
     }
 }

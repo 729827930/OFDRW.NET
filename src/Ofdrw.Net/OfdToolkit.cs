@@ -778,4 +778,42 @@ public static class OfdToolkit
     /// <summary>Attaches an <c>OFDEntries.xml</c> anti-smuggling manifest to an OFD-H package (Table 1).</summary>
     public static byte[] AttachOfdHEntryManifest(byte[] ofdHBytes, string manifestId = "entries-1", string signedValueLoc = "Doc_0/Signs/Sign_1/SignedValue.dat")
         => OfdHPackager.AttachEntryManifest(ofdHBytes, manifestId, signedValueLoc);
+
+    /// <summary>Locates keyword signature fields and plans collision-free electronic stamp placements without modifying the package.</summary>
+    /// <param name="ofdBytes">Source OFD or OFD-H package bytes (signed or unsigned).</param>
+    /// <param name="options">Keyword matching, directional offset, collision-avoidance, and page-margin options.</param>
+    /// <returns>An <see cref="OfdKeywordStampPlan"/> describing every planned placement.</returns>
+    public static OfdKeywordStampPlan PlanKeywordStamps(byte[] ofdBytes, OfdKeywordStampOptions options)
+        => OfdHKeywordStampSigner.PlanStamps(ofdBytes, options);
+
+    /// <summary>Locates keyword signature fields in an OFD/OFD-H file and plans collision-free electronic stamp placements.</summary>
+    /// <param name="ofdPath">Path to the source OFD or OFD-H file.</param>
+    /// <param name="options">Keyword matching, directional offset, collision-avoidance, and page-margin options.</param>
+    /// <returns>An <see cref="OfdKeywordStampPlan"/> describing every planned placement.</returns>
+    public static OfdKeywordStampPlan PlanKeywordStamps(string ofdPath, OfdKeywordStampOptions options)
+        => OfdHKeywordStampSigner.PlanStamps(File.ReadAllBytes(ofdPath), options);
+
+    /// <summary>Locates keyword signature fields, avoids existing stamp overlaps, and signs the OFD/OFD-H byte array.</summary>
+    /// <param name="ofdBytes">Source OFD or OFD-H package bytes (signed or unsigned).</param>
+    /// <param name="options">Signing container, digest policy, and keyword stamp options.</param>
+    /// <returns>Combined signing result and resolved placement plan.</returns>
+    public static OfdKeywordSignResult SignByKeyword(byte[] ofdBytes, OfdKeywordSignOptions options)
+        => OfdHKeywordStampSigner.SignByKeyword(ofdBytes, options);
+
+    /// <summary>Locates keyword signature fields, avoids existing stamp overlaps, and writes the signed OFD/OFD-H file.</summary>
+    /// <param name="inputOfdPath">Path to the source OFD or OFD-H file.</param>
+    /// <param name="outputOfdPath">Destination path for the signed OFD or OFD-H file.</param>
+    /// <param name="options">Signing container, digest policy, and keyword stamp options.</param>
+    /// <param name="overwrite">Whether to overwrite an existing destination file.</param>
+    /// <returns>Combined signing result and resolved placement plan.</returns>
+    public static OfdKeywordSignResult SignByKeyword(
+        string inputOfdPath,
+        string outputOfdPath,
+        OfdKeywordSignOptions options,
+        bool overwrite = true)
+    {
+        var result = OfdHKeywordStampSigner.SignByKeyword(File.ReadAllBytes(inputOfdPath), options);
+        WriteFileAtomic(outputOfdPath, result.PackageBytes, overwrite);
+        return result;
+    }
 }

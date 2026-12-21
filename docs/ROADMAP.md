@@ -34,7 +34,7 @@
 
 | 编号 | 模块名称 | 来源归类 | 涉及项目 | 优先级 / 复杂度 | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| `M01` | 医疗文书关键词自动定位与防重叠签章助手 | OFD-H 实用增强 | `Ofdrw.Medical`, `Ofdrw.Sign`, `Ofdrw.Net` | P0 / 低 | `[ ] 待开始` |
+| `M01` | 医疗文书关键词自动定位与防重叠签章助手 | OFD-H 实用增强 | `Ofdrw.Medical`, `Ofdrw.Sign`, `Ofdrw.Net` | P0 / 低 | `[x] 已完成` |
 | `M02` | OFD-H 音视频字节级编解码深检与可插拔医疗 Schema 校验 | OFD-H 合规深检（§7.2.e/f, §7.5） | `Ofdrw.Medical` | P0 / 中低 | `[ ] 待开始` |
 | `M03` | 国际算法签章扩展（RSA / ECDSA CMS SignedData） | Java `ofdrw-sign` 对齐 | `Ofdrw.Sign`, `Ofdrw.Net` | P1 / 中低 | `[ ] 待开始` |
 | `M04` | PDF → OFD 宽容度升级（畸形容错、AcroForm 表单、Type3 字体与软遮罩） | Java `ofdrw-converter` 对齐 | `Ofdrw.Converter` | P1 / 高 | `[ ] 待开始` |
@@ -57,12 +57,12 @@
   - `src/Ofdrw.Sign/OfdSealReader.cs`、`src/Ofdrw.Sign/OfdDocumentSigning.cs`
   - `src/Ofdrw.Net/OfdStampPosition.cs`、`src/Ofdrw.Net/OfdToolkit.cs`
 - **具体交付清单**：
-  - [ ] 基于 `OfdToolkit.FindKeywordPositions` 支持按关键词匹配签章位置（支持多关键词、多命中索引选择及指定页码过滤）。
-  - [ ] 支持方向偏移策略（右侧 / 下方 / 居中）及自定义水平/垂直毫米间距与印章宽高。
-  - [ ] 通过 `OfdSealReader` 读取目标页既有 `Signs` 签章与印章外观包围盒（`Boundary`）。
-  - [ ] 实现自动防重叠避让算法（按水平/垂直步进检测碰撞，并执行页面可见边界裁剪与越界显式报错）。
-  - [ ] 同时支持首次签章与已签章文档 `ContinueSign` 追签（不破坏既有签名与印章）。
-  - [ ] 在 `OfdToolkit` 暴露高层便捷门面 API 与完整参数/结果记录类型。
+  - [x] 基于 `OfdToolkit.FindKeywordPositions` 支持按关键词匹配签章位置（支持多关键词、多命中索引选择及指定页码过滤）。
+  - [x] 支持方向偏移策略（右侧 / 下方 / 居中）及自定义水平/垂直毫米间距与印章宽高。
+  - [x] 通过 `OfdSealReader` 读取目标页既有 `Signs` 签章与印章外观包围盒（`Boundary`）。
+  - [x] 实现自动防重叠避让算法（按水平/垂直步进检测碰撞，并执行页面可见边界裁剪与越界显式报错）。
+  - [x] 同时支持首次签章与已签章文档 `ContinueSign` 追签（不破坏既有签名与印章）。
+  - [x] 在 `OfdToolkit` 暴露高层便捷门面 API 与完整参数/结果记录类型。
 - **验收标准**：
   - 单页/多页“医师签名：”“护士签名：”关键词命中定位准确，连续两次自动盖章无包围盒重叠。
   - 接近页面右/下边缘时正确触发换行/避让或页面边界钳制，无命中或空间不足时返回明确异常。
